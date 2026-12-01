@@ -1,0 +1,493 @@
+{
+  "version": "catalog-v1",
+  "units": [
+    {
+      "id": "unit-01",
+      "title": "水果园",
+      "sortOrder": 1,
+      "words": [
+        {
+          "id": "w_apple",
+          "word": "apple",
+          "meaning": "n. 苹果",
+          "phonetic": "ˈæpəl",
+          "example": "I eat an apple after lunch.",
+          "audioKey": "\u0037\u0036\u0061\u0032\u0037\u0036\u0036\u0030\u0039\u0033\u0031\u0034\u0062\u0032\u0033\u0036\u0034\u0061\u0033\u0030\u0064\u0065\u0033\u0066\u0030\u0039\u0038\u0033\u0065\u0035\u0033\u0064\u0030\u0039\u0063\u0035\u0062\u0035\u0032\u0031\u0033\u0031\u0063\u0036\u0037\u0037\u0065\u0032\u0066\u0062\u0064\u0061\u0031\u0063\u0038\u0036\u0030\u0039\u0037\u0030\u0035\u0066\u0037\u0066",
+          "sortOrder": 1
+        },
+        {
+          "id": "w_banana",
+          "word": "banana",
+          "meaning": "n. 香蕉",
+          "phonetic": "bəˈnɑːnə",
+          "example": "The banana is yellow.",
+          "audioKey": "cebf6b6b5a1f426fe2add50da56c8b22ff5fe9a7e3076981d09e55862e37a566",
+          "sortOrder": 2
+        },
+        {
+          "id": "w_orange",
+          "word": "orange",
+          "meaning": "n. 橙子",
+          "phonetic": "ˈɔːrɪndʒ",
+          "example": "This orange is sweet.",
+          "audioKey": "7ba12a58b5800789707cdcef3f9e903b9839e08bd9c21c8aa4f662e17fcb5aac",
+          "sortOrder": 3
+        },
+        {
+          "id": "w_grape",
+          "word": "grape",
+          "meaning": "n. 葡萄",
+          "phonetic": "ɡreɪp",
+          "example": "The grape is small and round.",
+          "audioKey": "d13e77e54f2d33840dbf5c8c7a82e3dd34e195904c543e73618b0180b133c342",
+          "sortOrder": 4
+        },
+        {
+          "id": "w_peach",
+          "word": "peach",
+          "meaning": "n. 桃子",
+          "phonetic": "piːtʃ",
+          "example": "The peach is soft and sweet.",
+          "audioKey": "8bb076e42d5c7f1fa40d8bad2922bbdfbeb08064a2c9422ff5b88500b2856877",
+          "sortOrder": 5
+        },
+        {
+          "id": "w_pear",
+          "word": "pear",
+          "meaning": "n. 梨",
+          "phonetic": "per",
+          "example": "I have a green pear.",
+          "audioKey": "f989b8a0049544164ad7c14f76554a3c8cca147f1a4d0ef091793bbb0dae4e5f",
+          "sortOrder": 6
+        }
+      ]
+    },
+    {
+      "id": "unit-02",
+      "title": "动物朋友",
+      "sortOrder": 2,
+      "words": [
+        {
+          "id": "w_cat",
+          "word": "cat",
+          "meaning": "n. 猫",
+          "phonetic": "kæt",
+          "example": "The cat is under the chair.",
+          "audioKey": "633e7d28a6c91541e73dba607e94d54a636c030a2ffcfdce47efb4fd73459540",
+          "sortOrder": 1
+        },
+        {
+          "id": "w_dog",
+          "word": "dog",
+          "meaning": "n. 狗",
+          "phonetic": "dɔːɡ",
+          "example": "My dog likes to run.",
+          "audioKey": "e7e60e9e7458887f2bf40a782f20c04a5abc99e90aa2cf3f21a9a0afd14a1a46",
+          "sortOrder": 2
+        },
+        {
+          "id": "w_rabbit",
+          "word": "rabbit",
+          "meaning": "n. 兔子",
+          "phonetic": "ˈræbɪt",
+          "example": "The rabbit has long ears.",
+          "audioKey": "0295d78be26c0fcd481312d79f34e72d3244a872dc28e13ea1dc0f98d203f95b",
+          "sortOrder": 3
+        },
+        {
+          "id": "w_tiger",
+          "word": "tiger",
+          "meaning": "n. 老虎",
+          "phonetic": "ˈtaɪɡər",
+          "example": "The tiger has orange fur.",
+          "audioKey": "8766bbc43204436e5864f057194852c55c04a705a8da511853a4c316977ee872",
+          "sortOrder": 4
+        },
+        {
+          "id": "w_panda",
+          "word": "panda",
+          "meaning": "n. 熊猫",
+          "phonetic": "ˈpændə",
+          "example": "The panda eats bamboo.",
+          "audioKey": "fc3faff10a6c8edc6b67087b8c6a992a17591bd3f6cbba84868c54c0b606b93d",
+          "sortOrder": 5
+        },
+        {
+          "id": "w_monkey",
+          "word": "monkey",
+          "meaning": "n. 猴子",
+          "phonetic": "ˈmʌŋki",
+          "example": "The monkey climbs the tree.",
+          "audioKey": "20cd7ed7170b1c871af03a56c413cf840334e021f5bdb1cb8a1795837aa5f9ee",
+          "sortOrder": 6
+        }
+      ]
+    },
+    {
+      "id": "unit-03",
+      "title": "学习用品",
+      "sortOrder": 3,
+      "words": [
+        {
+          "id": "w_book",
+          "word": "book",
+          "meaning": "n. 书",
+          "phonetic": "bʊk",
+          "example": "I read a book every night.",
+          "audioKey": "91fe41f196639c5c5d229dd27339a20e84a4329ead0c00d36ce3871a5fbeac05",
+          "sortOrder": 1
+        },
+        {
+          "id": "w_pencil",
+          "word": "pencil",
+          "meaning": "n. 铅笔",
+          "phonetic": "ˈpensəl",
+          "example": "This pencil is red.",
+          "audioKey": "5b699641c68dd20d2646e7fb6014ab7f938155ecc2a5f8cbd8e1a3a5c317a8f1",
+          "sortOrder": 2
+        },
+        {
+          "id": "w_ruler",
+          "word": "ruler",
+          "meaning": "n. 尺子",
+          "phonetic": "ˈruːlər",
+          "example": "I use a ruler to draw a line.",
+          "audioKey": "1f9d5912bc802355361ef44b956dedf5e5d41f630ea493b29e5a92dc57dfe6b3",
+          "sortOrder": 3
+        },
+        {
+          "id": "w_eraser",
+          "word": "eraser",
+          "meaning": "n. 橡皮",
+          "phonetic": "ɪˈreɪsər",
+          "example": "I rub the mistake with an eraser.",
+          "audioKey": "618c1ce5f1fd1c5254fbb0d065d1a5ecdb5cbb4c14656ff0335dc463e34dc8f2",
+          "sortOrder": 4
+        },
+        {
+          "id": "w_schoolbag",
+          "word": "schoolbag",
+          "meaning": "n. 书包",
+          "phonetic": "ˈskuːlbæɡ",
+          "example": "My schoolbag is on the desk.",
+          "audioKey": "8b64aa49696b62c498094dba5f26d06e0e85a1d6458fa75e113b2385f3fc2e10",
+          "sortOrder": 5
+        },
+        {
+          "id": "w_crayon",
+          "word": "crayon",
+          "meaning": "n. 蜡笔",
+          "phonetic": "ˈkreɪɑːn",
+          "example": "I draw a sun with a crayon.",
+          "audioKey": "2878dcade633eca3d17f9ed81cc26f68846290197556b5ecb81293ffff9ebefd",
+          "sortOrder": 6
+        }
+      ]
+    },
+    {
+      "id": "unit-04",
+      "title": "温暖的家",
+      "sortOrder": 4,
+      "words": [
+        {
+          "id": "w_mother",
+          "word": "mother",
+          "meaning": "n. 母亲",
+          "phonetic": "ˈmʌðər",
+          "example": "My mother cooks dinner.",
+          "audioKey": "924f9f7c95e0fb3368ab33792ee918e88126d49ff1e037723bf1fedefd91918b",
+          "sortOrder": 1
+        },
+        {
+          "id": "w_father",
+          "word": "father",
+          "meaning": "n. 父亲",
+          "phonetic": "ˈfɑːðər",
+          "example": "My father reads the news.",
+          "audioKey": "0da447770f58ed6379b2a7ac08b59a7277bcda21a3a08d3a43c5661c077a93af",
+          "sortOrder": 2
+        },
+        {
+          "id": "w_sister",
+          "word": "sister",
+          "meaning": "n. 姐妹",
+          "phonetic": "ˈsɪstər",
+          "example": "My sister sings in the morning.",
+          "audioKey": "467a8ab73ebccb5ccb843173bf2282254ab9c7648fc60069c91d4d9464637f67",
+          "sortOrder": 3
+        },
+        {
+          "id": "w_brother",
+          "word": "brother",
+          "meaning": "n. 兄弟",
+          "phonetic": "ˈbrʌðər",
+          "example": "My brother plays football.",
+          "audioKey": "ef135db4cd147895e1d3785b760b848efaaa5978163208f3abf15dd13b85f4eb",
+          "sortOrder": 4
+        },
+        {
+          "id": "w_family",
+          "word": "family",
+          "meaning": "n. 家庭",
+          "phonetic": "ˈfæməli",
+          "example": "We eat dinner as a family.",
+          "audioKey": "8b4cb9cd3afdea6096df4022ccc68d7f8cd483b4fc4673b4b3f0bbdf2fe5574b",
+          "sortOrder": 5
+        },
+        {
+          "id": "w_home",
+          "word": "home",
+          "meaning": "n. 家",
+          "phonetic": "hoʊm",
+          "example": "I go home after school.",
+          "audioKey": "a1e2b2ac1fa77696c7c1ad6258762e9253782be1ef99f9962f453c8cba3fd214",
+          "sortOrder": 6
+        }
+      ]
+    },
+    {
+      "id": "unit-05",
+      "title": "早餐时间",
+      "sortOrder": 5,
+      "words": [
+        {
+          "id": "w_bread",
+          "word": "bread",
+          "meaning": "n. 面包",
+          "phonetic": "bred",
+          "example": "I eat bread for breakfast.",
+          "audioKey": "8b5917147fced552d7877c2c525db40c0335c3f3972160e61e72bb47607de770",
+          "sortOrder": 1
+        },
+        {
+          "id": "w_milk",
+          "word": "milk",
+          "meaning": "n. 牛奶",
+          "phonetic": "mɪlk",
+          "example": "I drink milk every morning.",
+          "audioKey": "46013f99642d92bdc1fe58aa5e283d88a9c9226fcee1b36471bc8ec201caf12d",
+          "sortOrder": 2
+        },
+        {
+          "id": "w_egg",
+          "word": "egg",
+          "meaning": "n. 鸡蛋",
+          "phonetic": "eɡ",
+          "example": "The egg is on the plate.",
+          "audioKey": "30ebfdc5f0e57927be3a24f63a647de9b583a1bd2625adce1fd2c39ce508f4b9",
+          "sortOrder": 3
+        },
+        {
+          "id": "w_rice",
+          "word": "rice",
+          "meaning": "n. 米饭",
+          "phonetic": "raɪs",
+          "example": "We have rice for lunch.",
+          "audioKey": "0cc8a3a1dd132a8bde8af96ef42f271fa2d0667f18e1f171700e5de2d33fa340",
+          "sortOrder": 4
+        },
+        {
+          "id": "w_cake",
+          "word": "cake",
+          "meaning": "n. 蛋糕",
+          "phonetic": "keɪk",
+          "example": "The cake is on the table.",
+          "audioKey": "c2b7d8975915580daf8fdee4be2a96802a21cd7729399c35a00bb6aa254e33b5",
+          "sortOrder": 5
+        },
+        {
+          "id": "w_water",
+          "word": "water",
+          "meaning": "n. 水",
+          "phonetic": "ˈwɔːtər",
+          "example": "I drink a glass of water.",
+          "audioKey": "4f3dc5b1c5772af3ade0684d2267aa81d66918bc9d6546d83077d1582fc4820b",
+          "sortOrder": 6
+        }
+      ]
+    },
+    {
+      "id": "unit-06",
+      "title": "天空与天气",
+      "sortOrder": 6,
+      "words": [
+        {
+          "id": "w_sun",
+          "word": "sun",
+          "meaning": "n. 太阳",
+          "phonetic": "sʌn",
+          "example": "The sun is bright today.",
+          "audioKey": "824061bc908b89751a71124550cb55217ae018f72efabb6cff483847b6505f18",
+          "sortOrder": 1
+        },
+        {
+          "id": "w_moon",
+          "word": "moon",
+          "meaning": "n. 月亮",
+          "phonetic": "muːn",
+          "example": "The moon shines at night.",
+          "audioKey": "a2835eff18d35d5639c56beb73b96afa9700123251ab51a591e2f5e6226bed81",
+          "sortOrder": 2
+        },
+        {
+          "id": "w_star",
+          "word": "star",
+          "meaning": "n. 星星",
+          "phonetic": "stɑːr",
+          "example": "I see a star in the sky.",
+          "audioKey": "108783ac3cd644049cd82b1a241ffd54108e3dc651dfc778b557bc361a069c01",
+          "sortOrder": 3
+        },
+        {
+          "id": "w_cloud",
+          "word": "cloud",
+          "meaning": "n. 云",
+          "phonetic": "klaʊd",
+          "example": "A white cloud floats above us.",
+          "audioKey": "5a38515df89a445e7089158341ab846451b2cc038331919d23fbde2848c77286",
+          "sortOrder": 4
+        },
+        {
+          "id": "w_rain",
+          "word": "rain",
+          "meaning": "n. 雨",
+          "phonetic": "reɪn",
+          "example": "The rain falls on the garden.",
+          "audioKey": "ed16e88e43ef67748f5b559c7b7ad1165943774ae25461d6e32b10046bc30884",
+          "sortOrder": 5
+        },
+        {
+          "id": "w_wind",
+          "word": "wind",
+          "meaning": "n. 风",
+          "phonetic": "wɪnd",
+          "example": "The wind moves the leaves.",
+          "audioKey": "a23e091d7569f1fd05e5e4f42a05d92e9d16f3ccb780eb47f0cc76c37f1e057b",
+          "sortOrder": 6
+        }
+      ]
+    },
+    {
+      "id": "unit-07",
+      "title": "身体部位",
+      "sortOrder": 7,
+      "words": [
+        {
+          "id": "w_head",
+          "word": "head",
+          "meaning": "n. 头",
+          "phonetic": "hed",
+          "example": "I put a hat on my head.",
+          "audioKey": "2834c3b6246714170e359e58488bac83ea365a33e8765c555a6a21efaae6010f",
+          "sortOrder": 1
+        },
+        {
+          "id": "w_hand",
+          "word": "hand",
+          "meaning": "n. 手",
+          "phonetic": "hænd",
+          "example": "I wash my hand before dinner.",
+          "audioKey": "a85adf63a090caf29ab50f2f872726fbacd596c62fcfe5ce9e0da1b554126558",
+          "sortOrder": 2
+        },
+        {
+          "id": "w_eye",
+          "word": "eye",
+          "meaning": "n. 眼睛",
+          "phonetic": "aɪ",
+          "example": "I see with my eye.",
+          "audioKey": "78f7ed68e0c88b06bdfef3828eb0faedaeece832d03f316e44f4932bfadf1d69",
+          "sortOrder": 3
+        },
+        {
+          "id": "w_ear",
+          "word": "ear",
+          "meaning": "n. 耳朵",
+          "phonetic": "ɪr",
+          "example": "I hear with my ear.",
+          "audioKey": "7879ec9ce4c28867343091db1be47fdd69197be8d3302e6ea24703f95995dcb1",
+          "sortOrder": 4
+        },
+        {
+          "id": "w_nose",
+          "word": "nose",
+          "meaning": "n. 鼻子",
+          "phonetic": "noʊz",
+          "example": "I smell the flower with my nose.",
+          "audioKey": "5769c1df26d1ebf52384432d4f41e1cb2adf23fa49824c93e40704848629c105",
+          "sortOrder": 5
+        },
+        {
+          "id": "w_foot",
+          "word": "foot",
+          "meaning": "n. 脚",
+          "phonetic": "fʊt",
+          "example": "I hurt my foot while running.",
+          "audioKey": "aa45655e4d6c4536d38c449a18e703216f6b85c8c07c10dcd67337edb2c45b73",
+          "sortOrder": 6
+        }
+      ]
+    },
+    {
+      "id": "unit-08",
+      "title": "衣橱里的朋友",
+      "sortOrder": 8,
+      "words": [
+        {
+          "id": "w_shirt",
+          "word": "shirt",
+          "meaning": "n. 衬衫",
+          "phonetic": "ʃɜːrt",
+          "example": "My shirt is blue.",
+          "audioKey": "93e39efec911d9a7e77ba6f3f4072d54681ac3d10904cb94a76f5cc17a53a20a",
+          "sortOrder": 1
+        },
+        {
+          "id": "w_skirt",
+          "word": "skirt",
+          "meaning": "n. 裙子",
+          "phonetic": "skɜːrt",
+          "example": "Her skirt is green.",
+          "audioKey": "479bcefdee695cbd1ff698f3e23b9231cad76ec51ed27f0cff41a958b8914a49",
+          "sortOrder": 2
+        },
+        {
+          "id": "w_shoes",
+          "word": "shoes",
+          "meaning": "n. 鞋",
+          "phonetic": "ʃuːz",
+          "example": "My shoes are by the door.",
+          "audioKey": "ff1547865f77d365c8de10ffcae6ec3c40ac0bf67fec4a2bbdc72be610e2b314",
+          "sortOrder": 3
+        },
+        {
+          "id": "w_coat",
+          "word": "coat",
+          "meaning": "n. 外套",
+          "phonetic": "koʊt",
+          "example": "I wear a coat in winter.",
+          "audioKey": "63fb09747e0ad5a40a58c8974ba2c2ece47737b5de0da40487a7aed2d4771edf",
+          "sortOrder": 4
+        },
+        {
+          "id": "w_hat",
+          "word": "hat",
+          "meaning": "n. 帽子",
+          "phonetic": "hæt",
+          "example": "This hat keeps me warm.",
+          "audioKey": "65b6d93f8be0af034fb1d2b5cee3d94cd3787da2421809e29e73d6e35f759e66",
+          "sortOrder": 5
+        },
+        {
+          "id": "w_socks",
+          "word": "socks",
+          "meaning": "n. 袜子",
+          "phonetic": "sɑːks",
+          "example": "My socks are under the bed.",
+          "audioKey": "5fccad8ef4ebe1bba606aac3f705978ade6bf98a76d212aca93f470bcb9920d4",
+          "sortOrder": 6
+        }
+      ]
+    }
+  ]
+}

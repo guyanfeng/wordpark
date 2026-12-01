@@ -1,0 +1,1755 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Roboto+Mono:wght@500;700&display=swap");
+
+:root {
+  --bg: #fbf8f2;
+  --card: #ffffff;
+  --primary: #3a7d6b;
+  --primary-dark: #2e6557;
+  --primary-pale: #e6f1ec;
+  --orange: #e8a33d;
+  --sky: #7aa7c7;
+  --sky-pale: #eaf3f8;
+  --success: #4c9a6a;
+  --error: #c96b5a;
+  --ink: #2b2b28;
+  --muted: #6b6a63;
+  --border: #e3ddcf;
+  --cream: #f4efe4;
+  --shadow: 0 16px 38px rgba(68, 62, 45, 0.08);
+  --shadow-soft: 0 8px 22px rgba(68, 62, 45, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(circle at 10% 10%, rgba(232, 163, 61, 0.08), transparent 25%),
+    radial-gradient(circle at 90% 30%, rgba(122, 167, 199, 0.1), transparent 25%),
+    var(--bg);
+  color: var(--ink);
+  font-family: "Nunito", "Noto Sans SC", "PingFang SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+}
+
+.desktop {
+  width: 1440px;
+  min-height: 900px;
+  padding: 24px 48px 40px;
+}
+
+.topbar {
+  align-items: center;
+  display: flex;
+  height: 58px;
+  justify-content: space-between;
+}
+
+.brand {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+}
+
+.brand-mark {
+  align-items: center;
+  background: var(--primary);
+  border-radius: 16px;
+  display: flex;
+  height: 44px;
+  justify-content: center;
+  width: 44px;
+}
+
+.brand-mark svg {
+  height: 30px;
+  width: 30px;
+}
+
+.brand-name {
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.brand-cn {
+  color: var(--muted);
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  margin-top: 1px;
+}
+
+.nav {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+}
+
+.nav-item {
+  border-radius: 999px;
+  color: var(--muted);
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 18px;
+}
+
+.nav-item.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.profile {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+}
+
+.avatar {
+  align-items: center;
+  background: var(--orange);
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(68, 62, 45, 0.15);
+  color: #fff;
+  display: flex;
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  height: 42px;
+  justify-content: center;
+  width: 42px;
+}
+
+.profile-name {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.profile-grade {
+  color: var(--muted);
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+.hero {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1.42fr) minmax(360px, 0.88fr);
+  margin-top: 28px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  box-shadow: var(--shadow-soft);
+}
+
+.today-card {
+  min-height: 490px;
+  overflow: hidden;
+  padding: 34px 38px;
+  position: relative;
+}
+
+.today-card::after {
+  background-image: radial-gradient(rgba(58, 125, 107, 0.12) 1px, transparent 1px);
+  background-size: 14px 14px;
+  content: "";
+  height: 160px;
+  opacity: 0.55;
+  position: absolute;
+  right: -25px;
+  top: -25px;
+  width: 220px;
+}
+
+.eyebrow {
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.eyebrow-cn {
+  color: var(--muted);
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  margin-left: 8px;
+}
+
+h1 {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 40px;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.28;
+  margin: 18px 0 10px;
+  max-width: 670px;
+}
+
+.subline {
+  color: var(--muted);
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.session-row {
+  align-items: center;
+  display: flex;
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.progress-ring {
+  align-items: center;
+  background: conic-gradient(var(--primary) 0deg, var(--primary) 12deg, #ede8dc 12deg);
+  border-radius: 50%;
+  display: flex;
+  height: 82px;
+  justify-content: center;
+  position: relative;
+  width: 82px;
+}
+
+.progress-ring::after {
+  background: var(--card);
+  border-radius: 50%;
+  content: "";
+  height: 64px;
+  position: absolute;
+  width: 64px;
+}
+
+.ring-label {
+  font-size: 18px;
+  font-weight: 900;
+  position: relative;
+  z-index: 1;
+}
+
+.ring-label small {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.session-meta {
+  flex: 1;
+}
+
+.session-title {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.session-detail {
+  color: var(--muted);
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.chip {
+  align-items: center;
+  background: var(--primary-pale);
+  border-radius: 999px;
+  color: var(--primary-dark);
+  display: inline-flex;
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 12px;
+}
+
+.chip.orange {
+  background: #fdf1df;
+  color: #9a6516;
+}
+
+.primary-btn {
+  align-items: center;
+  background: var(--primary);
+  border: 0;
+  border-radius: 16px;
+  box-shadow: 0 8px 18px rgba(58, 125, 107, 0.22);
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  gap: 10px;
+  height: 54px;
+  justify-content: center;
+  margin-top: 26px;
+  padding: 0 30px;
+}
+
+.primary-btn svg {
+  height: 18px;
+  width: 18px;
+}
+
+.word-preview {
+  border-top: 1px dashed var(--border);
+  margin-top: 30px;
+  padding-top: 20px;
+}
+
+.preview-head {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.preview-title {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.preview-unit {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.word-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.word-pill {
+  background: var(--cream);
+  border-radius: 10px;
+  color: #5c594f;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 9px 11px;
+}
+
+.badge-mini {
+  background: var(--primary);
+  border-radius: 999px;
+  color: #fff;
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  margin-left: 8px;
+  padding: 4px 7px;
+}
+
+.park-card {
+  background: linear-gradient(180deg, #f9fcf8 0%, #eef5ee 54%, #e8efe2 100%);
+  min-height: 490px;
+  overflow: hidden;
+  padding: 28px;
+  position: relative;
+}
+
+.park-card .card-title {
+  align-items: flex-start;
+  display: flex;
+  justify-content: space-between;
+}
+
+.card-title-cn {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.park-count {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.sun-track {
+  display: flex;
+  gap: 7px;
+  margin-top: 22px;
+}
+
+.sun {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  height: 26px;
+  justify-content: center;
+  position: relative;
+  width: 26px;
+}
+
+.sun::before {
+  background: var(--orange);
+  border-radius: 50%;
+  content: "";
+  height: 7px;
+  width: 7px;
+}
+
+.sun.done {
+  background: var(--orange);
+  border-color: var(--orange);
+  box-shadow: 0 3px 8px rgba(232, 163, 61, 0.24);
+}
+
+.sun.done::before {
+  background: #fff;
+}
+
+.park-scene {
+  bottom: 0;
+  height: 300px;
+  left: 0;
+  overflow: hidden;
+  position: absolute;
+  width: 100%;
+}
+
+.cloud {
+  background: rgba(255, 255, 255, 0.74);
+  border-radius: 999px;
+  height: 16px;
+  position: absolute;
+  width: 58px;
+}
+
+.cloud::before,
+.cloud::after {
+  background: inherit;
+  border-radius: 50%;
+  content: "";
+  position: absolute;
+}
+
+.cloud::before {
+  height: 26px;
+  left: 10px;
+  top: -11px;
+  width: 26px;
+}
+
+.cloud::after {
+  height: 20px;
+  right: 9px;
+  top: -7px;
+  width: 20px;
+}
+
+.cloud.c1 {
+  right: 58px;
+  top: 36px;
+}
+
+.cloud.c2 {
+  left: 54px;
+  top: 78px;
+  transform: scale(0.72);
+}
+
+.hill {
+  border-radius: 50%;
+  position: absolute;
+}
+
+.hill-one {
+  background: #dce9d8;
+  bottom: 34px;
+  height: 180px;
+  left: -50px;
+  width: 380px;
+}
+
+.hill-two {
+  background: #cfe1c9;
+  bottom: 12px;
+  height: 155px;
+  right: -70px;
+  width: 330px;
+}
+
+.ground {
+  background: #bcd4b8;
+  border-radius: 50% 50% 0 0 / 20% 20% 0 0;
+  bottom: 0;
+  height: 110px;
+  left: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.plant {
+  bottom: 72px;
+  position: absolute;
+}
+
+.plant.stem {
+  background: var(--primary);
+  border-radius: 3px;
+  height: 62px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+}
+
+.leaf {
+  background: var(--success);
+  border-radius: 60% 20% 60% 20%;
+  height: 24px;
+  position: absolute;
+  width: 15px;
+}
+
+.leaf.left {
+  left: -13px;
+  top: 22px;
+  transform: rotate(20deg);
+}
+
+.leaf.right {
+  right: -13px;
+  top: 34px;
+  transform: scaleX(-1) rotate(20deg);
+}
+
+.bloom {
+  background: #f2b94d;
+  border-radius: 50%;
+  box-shadow:
+    12px 7px 0 #f2b94d,
+    -12px 7px 0 #f2b94d,
+    0 15px 0 #f2b94d;
+  height: 15px;
+  left: 50%;
+  position: absolute;
+  top: -8px;
+  transform: translateX(-50%);
+  width: 15px;
+}
+
+.bloom::after {
+  background: #9b6930;
+  border-radius: 50%;
+  content: "";
+  height: 10px;
+  left: 2px;
+  position: absolute;
+  top: 2px;
+  width: 10px;
+}
+
+.plant.p1 {
+  left: 16%;
+  transform: scale(0.85);
+}
+
+.plant.p2 {
+  bottom: 82px;
+  left: 39%;
+  transform: scale(1.1);
+}
+
+.plant.p3 {
+  left: 62%;
+  transform: scale(0.8);
+}
+
+.plant.p4 {
+  bottom: 68px;
+  left: 80%;
+  transform: scale(1.04);
+}
+
+.seed-dot {
+  background: #8aa17d;
+  border-radius: 50%;
+  bottom: 72px;
+  height: 8px;
+  position: absolute;
+  width: 8px;
+}
+
+.seed-dot.s1 {
+  left: 28%;
+}
+
+.seed-dot.s2 {
+  left: 72%;
+}
+
+.park-name {
+  background: #fff;
+  border: 1px solid #d7e0d1;
+  border-radius: 12px;
+  bottom: 20px;
+  box-shadow: var(--shadow-soft);
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  left: 24px;
+  padding: 8px 11px;
+  position: absolute;
+  z-index: 3;
+}
+
+.park-name span {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 500;
+  margin-left: 7px;
+}
+
+.stats {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 24px;
+}
+
+.stat-card {
+  align-items: center;
+  display: flex;
+  gap: 16px;
+  padding: 20px 22px;
+}
+
+.stat-icon {
+  align-items: center;
+  background: var(--primary-pale);
+  border-radius: 14px;
+  display: flex;
+  height: 42px;
+  justify-content: center;
+  width: 42px;
+}
+
+.stat-icon.orange {
+  background: #fdf1df;
+}
+
+.stat-icon.sky {
+  background: var(--sky-pale);
+}
+
+.stat-label {
+  color: var(--muted);
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 11px;
+}
+
+.stat-value {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  margin-top: 3px;
+}
+
+.stat-value small {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  margin-left: 5px;
+}
+
+.mobile {
+  background: var(--bg);
+  height: 844px;
+  overflow: hidden;
+  position: relative;
+  width: 390px;
+}
+
+.m-topbar {
+  align-items: center;
+  display: flex;
+  height: 64px;
+  justify-content: space-between;
+  padding: 18px 18px 0;
+}
+
+.icon-btn {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: flex;
+  height: 38px;
+  justify-content: center;
+  width: 38px;
+}
+
+.icon-btn svg {
+  height: 17px;
+  width: 17px;
+}
+
+.session-step {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.combo {
+  align-items: center;
+  color: var(--primary);
+  display: flex;
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  gap: 5px;
+}
+
+.m-progress {
+  background: #e8e3d8;
+  border-radius: 99px;
+  height: 6px;
+  margin: 12px 18px 0;
+  overflow: hidden;
+}
+
+.m-progress > div {
+  background: var(--primary);
+  border-radius: 99px;
+  height: 100%;
+  width: 31%;
+}
+
+.word-card {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  margin: 18px;
+  min-height: 295px;
+  padding: 24px 18px 22px;
+}
+
+.meaning-tag {
+  background: #f4efe4;
+  border-radius: 999px;
+  color: var(--muted);
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 5px 9px;
+}
+
+.meaning {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  margin-top: 12px;
+}
+
+.audio-pill {
+  align-items: center;
+  background: var(--sky-pale);
+  border: 0;
+  border-radius: 999px;
+  color: #386d88;
+  display: flex;
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 7px 12px;
+}
+
+.audio-pill svg {
+  height: 14px;
+  width: 14px;
+}
+
+.slots {
+  display: flex;
+  gap: 9px;
+  margin-top: 30px;
+}
+
+.slot {
+  align-items: center;
+  border-bottom: 4px solid #d7d1c3;
+  color: var(--ink);
+  display: flex;
+  font-family: "Roboto Mono", monospace;
+  font-size: 28px;
+  font-weight: 700;
+  height: 54px;
+  justify-content: center;
+  position: relative;
+  text-transform: lowercase;
+  width: 44px;
+}
+
+.slot.filled {
+  background: var(--primary-pale);
+  border: 1px solid #c7dfd3;
+  border-bottom: 0;
+  border-radius: 12px;
+  color: var(--primary-dark);
+  height: 52px;
+  margin-top: 2px;
+}
+
+.slot.cursor {
+  border-bottom-color: var(--primary);
+}
+
+.slot.cursor::after {
+  background: var(--primary);
+  border-radius: 99px;
+  content: "";
+  height: 3px;
+  position: absolute;
+  transform: translateY(30px);
+  width: 26px;
+}
+
+.word-tip {
+  color: var(--muted);
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 11px;
+  margin-top: 14px;
+}
+
+.tools {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin: 0 18px;
+}
+
+.tool {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: flex;
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  gap: 7px;
+  padding: 9px 11px;
+}
+
+.tool-count {
+  align-items: center;
+  background: #fdf1df;
+  border-radius: 50%;
+  color: #8a5b15;
+  display: flex;
+  font-family: "Nunito", sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  height: 19px;
+  justify-content: center;
+  width: 19px;
+}
+
+.keyboard {
+  background: #f1ece1;
+  border-top: 1px solid var(--border);
+  bottom: 0;
+  left: 0;
+  padding: 12px 8px 26px;
+  position: absolute;
+  width: 100%;
+}
+
+.key-row {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  margin-bottom: 7px;
+}
+
+.key {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #ded7c9;
+  border-radius: 8px;
+  box-shadow: 0 2px 0 #d7d0c1;
+  display: flex;
+  font-size: 16px;
+  font-weight: 700;
+  height: 40px;
+  justify-content: center;
+  width: 31px;
+}
+
+.key.utility {
+  background: #e5dfd1;
+  font-size: 12px;
+  width: 48px;
+}
+
+.key.space {
+  width: 150px;
+}
+
+.seed-strip {
+  align-items: center;
+  background: linear-gradient(90deg, #edf5ee, #f8fbf4);
+  border: 1px solid #dce8d7;
+  border-radius: 16px;
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 18px 0;
+  padding: 13px 15px;
+}
+
+.seed-strip-title {
+  color: #557261;
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.seed-strip-title b {
+  color: var(--primary);
+  font-size: 14px;
+}
+
+.seed-track {
+  display: flex;
+  gap: 5px;
+}
+
+.seed-tick {
+  background: #dce9d8;
+  border-radius: 50%;
+  height: 8px;
+  width: 8px;
+}
+
+.seed-tick.filled {
+  background: var(--primary);
+}
+
+.mascot-note {
+  align-items: center;
+  color: #8b8679;
+  display: flex;
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 11px;
+  gap: 8px;
+  justify-content: center;
+  left: 0;
+  line-height: 1.6;
+  padding: 0 40px;
+  position: absolute;
+  top: 554px;
+  width: 100%;
+}
+
+.mascot-note svg {
+  flex: 0 0 auto;
+  height: 24px;
+  width: 24px;
+}
+
+.desktop-result {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1.45fr) minmax(360px, 0.75fr);
+  margin-top: 30px;
+}
+
+.result-main {
+  min-height: 585px;
+  padding: 34px 38px;
+}
+
+.result-top {
+  align-items: center;
+  display: flex;
+  gap: 28px;
+}
+
+.score-orb {
+  align-items: center;
+  background: conic-gradient(var(--primary) 0deg, var(--primary) 300deg, #e8e3d8 300deg);
+  border-radius: 50%;
+  display: flex;
+  height: 150px;
+  justify-content: center;
+  position: relative;
+  width: 150px;
+}
+
+.score-orb::after {
+  background: #fff;
+  border-radius: 50%;
+  content: "";
+  height: 120px;
+  position: absolute;
+  width: 120px;
+}
+
+.score-inner {
+  position: relative;
+  text-align: center;
+  z-index: 1;
+}
+
+.score-number {
+  font-size: 45px;
+  font-weight: 900;
+  letter-spacing: -0.08em;
+  line-height: 1;
+}
+
+.score-number span {
+  color: var(--muted);
+  font-size: 18px;
+  letter-spacing: 0;
+}
+
+.score-label {
+  color: var(--muted);
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+.result-heading h2 {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  margin: 8px 0 7px;
+}
+
+.result-heading p {
+  color: var(--muted);
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.unlock-strip {
+  align-items: center;
+  background: linear-gradient(90deg, #eef6ef, #fdf4e4);
+  border: 1px solid #dce7d8;
+  border-radius: 18px;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+  padding: 18px 20px;
+}
+
+.unlock-left {
+  align-items: center;
+  display: flex;
+  gap: 14px;
+}
+
+.sign-icon {
+  align-items: center;
+  background: var(--primary);
+  border-radius: 10px;
+  color: #fff;
+  display: flex;
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  height: 42px;
+  justify-content: center;
+  width: 42px;
+}
+
+.unlock-title {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.unlock-sub {
+  color: var(--muted);
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.mini-plant {
+  align-items: center;
+  display: flex;
+  height: 38px;
+  justify-content: center;
+  width: 38px;
+}
+
+.mini-plant svg {
+  height: 34px;
+  width: 34px;
+}
+
+.answers {
+  border-top: 1px dashed var(--border);
+  margin-top: 28px;
+  padding-top: 24px;
+}
+
+.answer-head {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.answer-head h3 {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 15px;
+  margin: 0;
+}
+
+.answer-head span {
+  color: var(--muted);
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 11px;
+}
+
+.answer-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 15px;
+}
+
+.answer-item {
+  align-items: center;
+  background: #f7faf6;
+  border: 1px solid #e5eee3;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 14px;
+}
+
+.answer-item.wrong {
+  background: #fdf7f4;
+  border-color: #f1ddd6;
+}
+
+.answer-word {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.answer-cn {
+  color: var(--muted);
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 11px;
+  margin-left: 8px;
+}
+
+.answer-status {
+  align-items: center;
+  border-radius: 50%;
+  display: flex;
+  height: 20px;
+  justify-content: center;
+  width: 20px;
+}
+
+.answer-status.ok {
+  background: #e4f2e7;
+  color: var(--success);
+}
+
+.answer-status.bad {
+  background: #f6e4df;
+  color: var(--error);
+}
+
+.result-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.secondary-btn {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  display: inline-flex;
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  height: 50px;
+  justify-content: center;
+  padding: 0 24px;
+}
+
+.wrong-panel {
+  padding: 28px;
+}
+
+.wrong-panel h3 {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 19px;
+  margin: 6px 0 4px;
+}
+
+.wrong-panel p {
+  color: var(--muted);
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.wrong-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.wrong-row {
+  align-items: center;
+  background: #fdfaf4;
+  border: 1px solid #eee5d6;
+  border-radius: 14px;
+  display: flex;
+  gap: 13px;
+  padding: 13px;
+}
+
+.wrong-emoji {
+  align-items: center;
+  background: #f8e8d9;
+  border-radius: 12px;
+  display: flex;
+  height: 44px;
+  justify-content: center;
+  width: 44px;
+}
+
+.wrong-emoji svg {
+  height: 23px;
+  width: 23px;
+}
+
+.wrong-word {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.wrong-meaning {
+  color: var(--muted);
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+.wrong-arrow {
+  color: var(--muted);
+  margin-left: auto;
+}
+
+.park-map {
+  background: linear-gradient(180deg, #f8fbf5, #e9f1e4);
+  border: 1px solid #dce7d8;
+  border-radius: 20px;
+  height: 230px;
+  margin-top: 22px;
+  overflow: hidden;
+  position: relative;
+}
+
+.park-map .ground {
+  bottom: -10px;
+  height: 130px;
+}
+
+.map-path {
+  background: #e8dec8;
+  border-radius: 50%;
+  bottom: -40px;
+  height: 100px;
+  left: 80px;
+  position: absolute;
+  transform: rotate(-10deg);
+  width: 230px;
+}
+
+.map-label {
+  background: #fff;
+  border: 1px solid #d9e2d5;
+  border-radius: 8px;
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 9px;
+  left: 14px;
+  padding: 5px 7px;
+  position: absolute;
+  top: 14px;
+  z-index: 5;
+}
+
+.footer-note {
+  color: #9a968b;
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 10px;
+  margin-top: 22px;
+  text-align: center;
+}
+
+.practice-page {
+  background:
+    radial-gradient(circle at 50% 24%, rgba(58, 125, 107, 0.06), transparent 32%),
+    var(--bg);
+}
+
+.page-credit {
+  color: #a19c8f;
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 10px;
+  padding: 12px 20px 0;
+  text-align: center;
+}
+
+/* ============================================================
+   Stage 1 — 单词录入页（手动录入 + AI 生成）
+   仅新增，不修改以上既有规则。
+   ============================================================ */
+
+.stage1-page {
+  margin: 0 auto;
+  max-width: 1160px;
+  padding: 28px 20px 64px;
+  width: 100%;
+}
+
+.stage1-header {
+  align-items: center;
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  text-align: center;
+  flex-direction: column;
+}
+
+.stage1-tagline {
+  color: var(--muted);
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.stage1-panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow-soft);
+  margin: 28px auto 0;
+  max-width: 720px;
+  padding: 26px 26px 22px;
+}
+
+.stage1-panel-label {
+  color: var(--primary-dark);
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.stage1-input-row {
+  align-items: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.stage1-input {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  color: var(--ink);
+  font-family: "Roboto Mono", monospace;
+  font-size: 18px;
+  height: 52px;
+  padding: 0 16px;
+  width: 100%;
+}
+
+.stage1-input:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+.stage1-input.invalid {
+  border-color: var(--error);
+}
+
+.stage1-btn {
+  align-items: center;
+  background: var(--primary);
+  border: 0;
+  border-radius: 14px;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  height: 48px;
+  justify-content: center;
+  width: 100%;
+}
+
+.stage1-btn[disabled] {
+  background: #a9c3bb;
+  cursor: default;
+}
+
+.stage1-hint {
+  color: var(--muted);
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.stage1-error {
+  color: var(--error);
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.stage1-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.example-chip {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: #5c594f;
+  font-family: "Roboto Mono", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 13px;
+}
+
+.stage1-disclaimer {
+  color: var(--muted);
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 11px;
+  margin: 16px auto 0;
+  max-width: 720px;
+  text-align: center;
+}
+
+.stage1-empty {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  margin: 46px auto 0;
+  max-width: 420px;
+  text-align: center;
+}
+
+.stage1-empty-icon {
+  align-items: center;
+  background: var(--primary-pale);
+  border-radius: 50%;
+  display: flex;
+  height: 72px;
+  justify-content: center;
+  width: 72px;
+}
+
+.stage1-empty h2 {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  margin: 16px 0 6px;
+}
+
+.stage1-empty p {
+  color: var(--muted);
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.stage1-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+  margin: 30px auto 0;
+  max-width: 1120px;
+}
+
+@media (min-width: 860px) {
+  .stage1-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .stage1-input-row {
+    flex-direction: row;
+  }
+  .stage1-btn {
+    flex: 0 0 160px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .stage1-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.word-entry-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-soft);
+  padding: 20px;
+  position: relative;
+}
+
+.word-entry-card.skeleton .word-text {
+  color: var(--ink);
+}
+
+.word-row-top {
+  align-items: flex-start;
+  display: flex;
+  justify-content: space-between;
+}
+
+.word-text {
+  font-family: "Roboto Mono", monospace;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.word-phonetic {
+  color: var(--muted);
+  font-family: "Roboto Mono", monospace;
+  font-size: 13px;
+  margin-top: 3px;
+}
+
+.word-del-btn {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 13px;
+  justify-content: center;
+  min-height: 40px;
+  min-width: 40px;
+  padding: 4px 10px;
+}
+
+.word-meaning {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+.word-example {
+  color: var(--muted);
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.6;
+  margin-top: 6px;
+}
+
+.word-actions-row {
+  align-items: center;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 12px;
+}
+
+.word-audio-btn {
+  align-items: center;
+  background: var(--sky-pale);
+  border: 0;
+  border-radius: 999px;
+  color: #386d88;
+  cursor: pointer;
+  display: inline-flex;
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  gap: 6px;
+  min-height: 40px;
+  padding: 7px 14px;
+}
+
+.word-audio-btn.failed {
+  background: #f1ece1;
+  color: var(--muted);
+}
+
+.skeleton-bar {
+  background: linear-gradient(90deg, #ece6d8 25%, #f5f0e4 37%, #ece6d8 63%);
+  background-size: 400% 100%;
+  border-radius: 8px;
+  height: 14px;
+}
+
+.skeleton-bar.w60 {
+  width: 60%;
+}
+
+.skeleton-bar.w90 {
+  margin-top: 10px;
+  width: 90%;
+}
+
+.skeleton-cancel {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 11px;
+  margin-top: 14px;
+  text-decoration: underline;
+}
+
+.confirm-row {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 12px;
+}
+
+.confirm-text {
+  color: var(--ink);
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.confirm-actions button {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.confirm-cancel {
+  color: var(--muted);
+}
+
+.confirm-delete {
+  color: var(--error);
+}
+
+.stage1-toast {
+  background: var(--ink);
+  border-radius: 999px;
+  bottom: 24px;
+  color: #fff;
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  left: 50%;
+  padding: 10px 18px;
+  position: fixed;
+  transform: translateX(-50%);
+}
+
+.stage1-note {
+  color: #9a968b;
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 11px;
+  margin-top: 30px;
+  text-align: center;
+}
+
+.view-toggle {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.view-toggle button {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 14px;
+}
+
+.view-toggle button.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}

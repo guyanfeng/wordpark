@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1440" />
+  <title>WordPark · 学习首页视觉稿</title>
+  <link rel="stylesheet" href="./mockups.css" />
+  <body>
+    <main class="desktop">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">
+            <svg viewBox="0 0 30 30" fill="none" aria-hidden="true">
+              <path d="M15 25V12" stroke="#FBF8F2" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M14.7 16.2C10.7 16.1 8.1 13.7 8.2 9.1C12.2 8.5 14.6 11 14.7 16.2Z" fill="#FBF8F2" />
+              <path d="M15.3 13.4C15.3 9.1 17.6 6.8 21.8 6.2C22.3 10.4 20 13 15.3 13.4Z" fill="#E8A33D" />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name">WordPark</div>
+            <div class="brand-cn">单 词 公 园</div>
+          </div>
+        </div>
+        <nav class="nav">
+          <div class="nav-item active">今日练习</div>
+          <div class="nav-item">我的词库</div>
+          <div class="nav-item">单词公园</div>
+          <div class="nav-item">考试</div>
+        </nav>
+        <div class="profile">
+          <div class="avatar">明</div>
+          <div>
+            <div class="profile-name">小明</div>
+            <div class="profile-grade">人教版 · 三年级上</div>
+          </div>
+        </div>
+      </header>
+
+      <section class="hero">
+        <article class="card today-card">
+          <div class="eyebrow">TODAY <span class="eyebrow-cn">11 月 30 日 · 星期一</span></div>
+          <h1>今天练 8 个词，<br />种下一小片春天。</h1>
+          <div class="subline">当前 Unit 3 · My Family。每个词的练习结果都会在花圃里留下变化。</div>
+
+          <div class="session-row">
+            <div class="progress-ring"><div class="ring-label">0<small>/8</small></div></div>
+            <div class="session-meta">
+              <div class="session-title">今天的单词任务</div>
+              <div class="session-detail">预计 5–8 分钟 · 没有倒计时</div>
+              <div class="chips">
+                <div class="chip">5 个新词</div>
+                <div class="chip orange">3 个复习</div>
+              </div>
+            </div>
+          </div>
+
+          <button class="primary-btn">
+            开始今日练习
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 10H16M11 5L16 10L11 15" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <div class="word-preview">
+            <div class="preview-head">
+              <div class="preview-title">今日会遇见 <span class="badge-mini">Unit 3</span></div>
+              <div class="preview-unit">Unit 3 的 5 个新词</div>
+            </div>
+            <div class="word-pills">
+              <div class="word-pill">father</div>
+              <div class="word-pill">mother</div>
+              <div class="word-pill">brother</div>
+              <div class="word-pill">sister</div>
+              <div class="word-pill">family</div>
+            </div>
+          </div>
+        </article>
+
+        <aside class="card park-card">
+          <div class="card-title">
+            <div>
+              <div class="eyebrow">MY WORD PARK</div>
+              <div class="card-title-cn">Unit 3 花圃</div>
+              <div class="park-count">本机 18 个词 · 当前 Unit 已录入 6 个</div>
+            </div>
+            <div class="avatar" style="background:#3a7d6b;width:36px;height:36px;font-size:12px;">3</div>
+          </div>
+          <div class="sun-track" aria-label="本周连续练习 5 天">
+            <div class="sun done"></div>
+            <div class="sun done"></div>
+            <div class="sun done"></div>
+            <div class="sun done"></div>
+            <div class="sun done"></div>
+            <div class="sun"></div>
+            <div class="sun"></div>
+          </div>
+          <div class="park-scene">
+            <div class="cloud c1"></div>
+            <div class="cloud c2"></div>
+            <div class="hill hill-one"></div>
+            <div class="hill hill-two"></div>
+            <div class="ground"></div>
+            <div class="plant p1"><div class="stem"></div><div class="leaf left"></div><div class="leaf right"></div></div>
+            <div class="plant p2"><div class="stem"></div><div class="leaf left"></div><div class="leaf right"></div><div class="bloom"></div></div>
+            <div class="plant p3"><div class="stem"></div><div class="leaf left"></div><div class="leaf right"></div></div>
+            <div class="plant p4"><div class="stem"></div><div class="leaf left"></div><div class="leaf right"></div><div class="bloom"></div></div>
+            <div class="seed-dot s1"></div>
+            <div class="seed-dot s2"></div>
+            <div class="park-name">Unit 3 · My Family <span>6 个词已录入</span></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="stats">
+        <div class="card stat-card">
+          <div class="stat-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 17V8" stroke="#3A7D6B" stroke-width="1.8" stroke-linecap="round"/><path d="M9.8 9.5C7.4 9.4 5.9 8.1 5.4 5.8C7.8 5.4 9.4 6.6 9.8 9.5Z" fill="#4C9A6A"/><path d="M10.2 8.4C10.1 6.7 11.1 5.3 13.1 4.9C13.4 6.6 12.3 8.1 10.2 8.4Z" fill="#3A7D6B"/></svg>
+          </div>
+          <div><div class="stat-label">已经认识</div><div class="stat-value">18 <small>个词</small></div></div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-icon orange">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H14.5C15.3 4 16 4.7 16 5.5V9C16 12.3 13.5 15 10 15C6.5 15 4 12.3 4 9V5.5Z" stroke="#E8A33D" stroke-width="1.7"/><path d="M10 15V17" stroke="#E8A33D" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </div>
+          <div><div class="stat-label">需要再练</div><div class="stat-value">3 <small>个词</small></div></div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-icon sky">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 3V17M3 10H17M5.1 5.1L14.9 14.9M14.9 5.1L5.1 14.9" stroke="#7AA7C7" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          <div><div class="stat-label">连续练习</div><div class="stat-value">5 <small>天</small></div></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
