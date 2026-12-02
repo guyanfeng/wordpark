@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import demoCatalog from "../../demo/catalog.json";
 import type { CatalogUnit, CatalogWord } from "../../src/lib/catalog/types";
 import type { UnitProgress, WordProgress } from "../../src/lib/progress/db";
+import type { PracticeStyle } from "../../src/lib/session/active";
 
 const demoUnit: CatalogUnit = demoCatalog.units[0];
 const compactUnit: CatalogUnit = demoCatalog.units[1];
@@ -15,11 +16,25 @@ const letters = (word: CatalogWord) => word.word.replace(/[^a-z]/gi, "");
 const main = (page: Page) => page.getByRole("main");
 const heading = (page: Page) => main(page).getByRole("heading", { level: 1 });
 const keyboard = (page: Page) => page.getByRole("group", { name: "字母键盘" });
+const balloonField = (page: Page) =>
+  page.getByRole("group", { name: "字母气球靶场" });
+const moleGarden = (page: Page) =>
+  page.getByRole("group", { name: "地鼠花园" });
+const pathCells = (page: Page) =>
+  page.getByRole("group", { name: "花径石板" });
+const petalKeyboard = (page: Page) =>
+  page.getByRole("group", { name: "花瓣猜词键盘" });
 const key = (page: Page, letter: string) =>
   keyboard(page).getByRole("button", { name: `输入字母 ${letter.toUpperCase()}` });
 const rack = (page: Page) => main(page).getByRole("img", { name: /^共 \d+ 个字母/ });
 const practiceReveal = (page: Page) => page.getByRole("region", { name: "单词揭晓" });
 const examReveal = (page: Page) => page.getByRole("region", { name: "考试揭晓" });
+
+async function forcePracticeStyle(page: Page, style: PracticeStyle) {
+  await page.addInitScript((forcedStyle) => {
+    window.sessionStorage.setItem("wordpark.practiceStyle", forcedStyle);
+  }, style);
+}
 
 async function expectUnit(page: Page, unit = demoUnit, notice?: string) {
   await expect(page).toHaveURL((url) =>
@@ -35,12 +50,27 @@ async function openUnit(page: Page, unit = demoUnit) {
   await expectUnit(page, unit);
 }
 
-async function startRound(page: Page, mode: "practice" | "exam", unit = demoUnit) {
+async function startRound(
+  page: Page,
+  mode: "practice" | "exam",
+  unit = demoUnit,
+  style: PracticeStyle = "keyboard",
+) {
   await page.getByRole("button", { name: mode === "practice" ? "开始练习" : "开始考试" }).click();
   await expect(page).toHaveURL((url) =>
     url.pathname.replace(/\/$/, "") === `/${mode}` && url.searchParams.get("unit") === unit.id,
   );
-  await expect(keyboard(page).getByRole("button")).toHaveCount(26);
+  if (mode === "practice" && style === "balloon") {
+    await expect(balloonField(page)).toBeVisible();
+  } else if (mode === "practice" && style === "mole") {
+    await expect(moleGarden(page)).toBeVisible();
+  } else if (mode === "practice" && style === "path") {
+    await expect(pathCells(page)).toBeVisible();
+  } else if (mode === "practice" && style === "petal") {
+    await expect(petalKeyboard(page)).toBeVisible();
+  } else {
+    await expect(keyboard(page).getByRole("button")).toHaveCount(26);
+  }
 }
 
 async function currentWord(page: Page, unit = demoUnit) {
@@ -261,6 +291,7 @@ test("student routes load, direct round links return, and unseen spellings stay 
 });
 
 test("practice saves before reveal, limits hints, plays demo audio, and supports single-word retry", async ({ page }) => {
+  await forcePracticeStyle(page, "keyboard");
   const catalogResponse = page.waitForResponse((response) => new URL(response.url()).pathname === "/api/catalog" && response.ok());
   await openUnit(page);
   const apiOrigin = new URL((await catalogResponse).url()).origin;
@@ -417,6 +448,7 @@ test("exam saves wrong answers immediately and retries the last word before retr
   await openUnit(page);
   await page.getByRole("button", { name: "关闭声音" }).click();
   await startRound(page, "exam");
+  await expect(page.getByRole("button", { name: "听发音" })).toBeVisible();
   const submit = page.getByRole("button", { name: "提交这个词" });
   const reveal = examReveal(page);
   const lastQuestion = demoUnit.words.length;
@@ -555,6 +587,7 @@ async function expectSeparators(page: Page) {
 }
 
 test("punctuation needs no letter slots, exactly 80% passes, and later practice keeps a completed Unit", async ({ page }) => {
+  await forcePracticeStyle(page, "keyboard");
   // The live demo has no punctuated words, a five-word Unit, or a sub-five-word Unit.
   const examPhrase = fixtureWord(demoUnit.words[0], "Don't Cross-Check", "不要交叉核对");
   const practicePhrase = fixtureWord(compactUnit.words[0], "It's After-School", "这是课后");
@@ -624,6 +657,7 @@ test("punctuation needs no letter slots, exactly 80% passes, and later practice 
 });
 
 test("desktop layouts retain their dimensions and every letter key fits at 1280 × 800", async ({ page }) => {
+  await forcePracticeStyle(page, "keyboard");
   await page.goto("/");
   await expect(page.getByRole("link", { name: /Unit 01 / })).toBeVisible();
   await checkResponsive(page, "home", ".unit-row:first-child");
@@ -642,4 +676,171 @@ test("desktop layouts retain their dimensions and every letter key fits at 1280 
     demoCatalog.units.reduce((count, unit) => count + unit.words.length, 0),
   );
   await checkResponsive(page, "words", ".words-layout");
+});
+
+test("balloon shooter practice plays audio before answering, includes decoys, pops balloons on click and keyboard, and fits desktop/mobile", async ({ page }) => {
+  await forcePracticeStyle(page, "balloon");
+  const catalogResponse = page.waitForResponse((response) => new URL(response.url()).pathname === "/api/catalog" && response.ok());
+  await openUnit(page);
+  const apiOrigin = new URL((await catalogResponse).url()).origin;
+
+  const actionsSection = page.getByRole("region", { name: "Unit 统计与操作" });
+  await expect(actionsSection.getByRole("button")).toHaveCount(2);
+  await expect(actionsSection.getByRole("button", { name: "开始练习" })).toBeVisible();
+  await expect(actionsSection.getByRole("button", { name: "开始考试" })).toBeVisible();
+
+  await startRound(page, "practice", demoUnit, "balloon");
+  const word = await currentWord(page);
+  const wordLetters = letters(word);
+  const balloons = balloonField(page).getByRole("button");
+  await expect(balloons).toHaveCount(wordLetters.length + 2);
+  await expect(balloonField(page).locator('[data-balloon-decoy="true"]')).toHaveCount(2);
+
+  await checkResponsive(page, "practice-balloon", ".practice-screen");
+  await page.setViewportSize(desktop);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(desktop.height);
+  await expect(page.locator(".balloon-zone")).toBeInViewport({ ratio: 1 });
+  const outsideViewport = await balloons.evaluateAll((buttons) =>
+    buttons.filter((button) => {
+      const box = button.getBoundingClientRect();
+      return box.left < 0 || box.right > innerWidth || box.top < 0 || box.bottom > innerHeight;
+    }).length,
+  );
+  expect(outsideViewport).toBe(0);
+
+  expect(word.audioKey).toMatch(/^[0-9a-f]{64}$/);
+  const audioURL = `${apiOrigin}/api/audio/${word.audioKey}`;
+  const audioResponse = page.waitForResponse((response) => response.url() === audioURL);
+  await page.getByRole("button", { name: "听发音" }).click();
+  const media = await audioResponse;
+  expect([200, 206]).toContain(media.status());
+  expect(media.headers()["content-type"]).toBe("audio/mpeg");
+
+  await balloonField(page).locator('[data-balloon-decoy="true"]').first().click();
+  await expect(page.getByText("试错 1", { exact: true })).toBeVisible();
+  await expectRack(page, word, "");
+  await expect(balloons).toHaveCount(wordLetters.length + 2);
+
+  await balloonField(page)
+    .locator(`[data-balloon-decoy="false"][data-balloon-letter="${wordLetters[0].toUpperCase()}"]`)
+    .first()
+    .click();
+  await expectRack(page, word, wordLetters[0]);
+  await expect(balloons).toHaveCount(wordLetters.length + 1);
+
+  await page.getByRole("button", { name: "提示 · 3" }).click();
+  await expectRack(page, word, wordLetters.slice(0, 2));
+  await expect(balloons).toHaveCount(wordLetters.length);
+
+  await page.keyboard.type(wordLetters.slice(2));
+  const reveal = practiceReveal(page);
+  await expect(reveal.getByRole("heading")).toHaveText(word.word);
+  await expect(reveal.getByText("这个词已记作错词", { exact: true })).toBeVisible();
+  expect((await readProgressRow(page, "words", word.id)).status).toBe("wrong");
+});
+
+test("mole garden practice spawns 4 moles, counts wrong hits, advances on hit/hint/keyboard, and fits desktop/mobile", async ({ page }) => {
+  await forcePracticeStyle(page, "mole");
+  await openUnit(page);
+  await startRound(page, "practice", demoUnit, "mole");
+
+  const word = await currentWord(page);
+  const wordLetters = letters(word);
+  await expect(moleGarden(page).getByRole("button")).toHaveCount(4);
+
+  await checkResponsive(page, "practice-mole", ".practice-screen");
+  await page.setViewportSize(desktop);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(desktop.height);
+  await expect(page.locator(".mole-zone")).toBeInViewport({ ratio: 1 });
+
+  await moleGarden(page).locator('[data-mole-expected="false"]').first().click();
+  await expect(page.getByText("试错 1", { exact: true })).toBeVisible();
+  await expectRack(page, word, "");
+
+  await moleGarden(page).locator('[data-mole-expected="true"]').click();
+  await expectRack(page, word, wordLetters[0]);
+
+  await page.getByRole("button", { name: "提示 · 3" }).click();
+  await expectRack(page, word, wordLetters.slice(0, 2));
+
+  await page.keyboard.type(wordLetters.slice(2));
+  const reveal = practiceReveal(page);
+  await expect(reveal.getByRole("heading")).toHaveText(word.word);
+  await expect(reveal.getByText("这个词已记作错词", { exact: true })).toBeVisible();
+  expect((await readProgressRow(page, "words", word.id)).status).toBe("wrong");
+});
+
+test("path grid practice connects adjacent tiles, blocks decoys, supports hint/keyboard, and fits desktop/mobile", async ({ page }) => {
+  await forcePracticeStyle(page, "path");
+  await openUnit(page);
+  await startRound(page, "practice", demoUnit, "path");
+
+  const word = await currentWord(page);
+  const wordLetters = letters(word);
+  await expect(pathCells(page).locator('[data-path-step="0"]')).toHaveClass(/path-cell--start/);
+
+  await checkResponsive(page, "practice-path", ".practice-screen");
+  await page.setViewportSize(desktop);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(desktop.height);
+  await expect(page.locator(".path-zone")).toBeInViewport({ ratio: 1 });
+
+  await pathCells(page).locator('[data-path-step="-1"]').first().click();
+  await expect(page.getByText("试错 1", { exact: true })).toBeVisible();
+  await expectRack(page, word, "");
+
+  await pathCells(page).locator('[data-path-step="0"]').click();
+  await expectRack(page, word, wordLetters[0]);
+  await expect(pathCells(page).locator('[data-path-step="0"]')).toBeDisabled();
+
+  await page.getByRole("button", { name: "提示 · 3" }).click();
+  await expectRack(page, word, wordLetters.slice(0, 2));
+  await expect(pathCells(page).locator('[data-path-step="1"]')).toBeDisabled();
+
+  await page.keyboard.type(wordLetters.slice(2));
+  const reveal = practiceReveal(page);
+  await expect(reveal.getByRole("heading")).toHaveText(word.word);
+  await expect(reveal.getByText("这个词已记作错词", { exact: true })).toBeVisible();
+  expect((await readProgressRow(page, "words", word.id)).status).toBe("wrong");
+});
+
+test("petal guess practice reveals all matching positions out of order, drops petals on misses, and fits desktop/mobile", async ({ page }) => {
+  await forcePracticeStyle(page, "petal");
+  await openUnit(page);
+  await startRound(page, "practice", demoUnit, "petal");
+
+  const word = await currentWord(page);
+  const wordLetters = letters(word).toUpperCase();
+  await expect(petalKeyboard(page).getByRole("button")).toHaveCount(26);
+  await expect(page.getByText("剩余 6 / 6 片花瓣", { exact: true })).toBeVisible();
+
+  await checkResponsive(page, "practice-petal", ".practice-screen");
+  await page.setViewportSize(desktop);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(desktop.height);
+  await expect(page.locator(".petal-zone")).toBeInViewport({ ratio: 1 });
+
+  const missLetter = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    .split("")
+    .find((ch) => !wordLetters.includes(ch))!;
+  await petalKeyboard(page).getByRole("button", { name: `猜字母 ${missLetter}` }).click();
+  await expect(page.getByText("试错 1", { exact: true })).toBeVisible();
+  await expect(page.getByText("剩余 5 / 6 片花瓣", { exact: true })).toBeVisible();
+  await expect(petalKeyboard(page).getByRole("button", { name: `猜字母 ${missLetter}` })).toBeDisabled();
+
+  const lastLetter = wordLetters[wordLetters.length - 1];
+  await petalKeyboard(page).getByRole("button", { name: `猜字母 ${lastLetter}` }).click();
+  const expectedAfterLast = Array.from(letters(word)).map((ch) =>
+    ch.toUpperCase() === lastLetter ? ch : "",
+  );
+  await expect(rack(page).locator(".letter-cell__value")).toHaveText(expectedAfterLast);
+
+  await page.getByRole("button", { name: "提示 · 3" }).click();
+
+  const uniqueLetters = Array.from(new Set(wordLetters));
+  for (const ch of uniqueLetters) {
+    await page.keyboard.press(ch);
+  }
+  const reveal = practiceReveal(page);
+  await expect(reveal.getByRole("heading")).toHaveText(word.word);
+  await expect(reveal.getByText("这个词已记作错词", { exact: true })).toBeVisible();
+  expect((await readProgressRow(page, "words", word.id)).status).toBe("wrong");
 });

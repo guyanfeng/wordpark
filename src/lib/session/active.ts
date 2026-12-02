@@ -9,9 +9,55 @@ export interface ActiveRoundBase {
   startedAt: number;
 }
 
+export const PRACTICE_STYLES = [
+  "keyboard",
+  "balloon",
+  "mole",
+  "path",
+  "petal",
+] as const;
+
+export type PracticeStyle = (typeof PRACTICE_STYLES)[number];
+
 export interface ActivePracticeSession extends ActiveRoundBase {
   mode: "unit" | "single";
+  style: PracticeStyle;
   returnTo: string | null;
+}
+
+const STYLE_STORAGE_KEY = "wordpark.practiceStyle";
+
+export function pickPracticeStyle(
+  rng: () => number = Math.random,
+): PracticeStyle {
+  const index = Math.min(
+    PRACTICE_STYLES.length - 1,
+    Math.max(0, Math.floor(rng() * PRACTICE_STYLES.length)),
+  );
+  return PRACTICE_STYLES[index];
+}
+
+function isPracticeStyle(value: string | null): value is PracticeStyle {
+  return Boolean(
+    value && (PRACTICE_STYLES as readonly string[]).includes(value),
+  );
+}
+
+function resolveSessionStyle(explicit?: PracticeStyle): PracticeStyle {
+  if (explicit) {
+    return explicit;
+  }
+  if (typeof window !== "undefined") {
+    try {
+      const override = window.sessionStorage.getItem(STYLE_STORAGE_KEY);
+      if (isPracticeStyle(override)) {
+        return override;
+      }
+    } catch {
+      // Ignore storage access failures.
+    }
+  }
+  return pickPracticeStyle();
 }
 
 export type ActiveExamSession = ActiveRoundBase;
@@ -48,6 +94,7 @@ export function createPracticeSession(options: {
   words: CatalogWord[];
   progress: ProgressSnapshot;
   mode: "unit" | "single";
+  style?: PracticeStyle;
   returnTo?: string | null;
 }): ActivePracticeSession {
   if (options.words.length === 0) {
@@ -56,6 +103,7 @@ export function createPracticeSession(options: {
 
   const session: ActivePracticeSession = {
     mode: options.mode,
+    style: resolveSessionStyle(options.style),
     unitId: options.unit.id,
     words: options.words.map(cloneWord),
     statusBefore: statusMapForUnit(options.unit, options.progress),

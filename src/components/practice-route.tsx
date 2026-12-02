@@ -4,13 +4,21 @@ import { useRouter, useSearchParams } from "next/navigation";
 import {
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
 } from "react";
 import { useAppData } from "@/components/app-data-provider";
 import { AppShell } from "@/components/app-shell";
+import {
+  BalloonShooter,
+  type BalloonShotEvent,
+} from "@/components/balloon-shooter";
 import { ConfirmDialog } from "@/components/modal";
+import { MoleGarden } from "@/components/mole-garden";
 import { ErrorPanel } from "@/components/page-states";
+import { PathGrid } from "@/components/path-grid";
+import { PetalGuess } from "@/components/petal-guess";
 import { TypingKeyboard } from "@/components/typing-keyboard";
 import { usePronunciation } from "@/components/use-pronunciation";
 import { useRoundBackGuard } from "@/components/use-round-back-guard";
@@ -20,9 +28,22 @@ import {
   DroopIcon,
   HintIcon,
   ReplayIcon,
+  SoundOn,
 } from "@/components/icons";
 import { useDocumentTitle } from "@/components/hooks";
 import type { CatalogUnit } from "@/lib/catalog/types";
+import {
+  buildBalloonTargets,
+  type BalloonTarget,
+} from "@/lib/practice/balloons";
+import { buildMoleWave, type MoleSlot } from "@/lib/practice/mole";
+import { buildPathBoard, type PathCell } from "@/lib/practice/path-grid";
+import {
+  findLetterIndexes,
+  nextUnrevealedLetter,
+  PETAL_MAX_MISTAKES,
+} from "@/lib/practice/petal";
+import type { PracticeStyle } from "@/lib/session/active";
 import {
   recordPracticeResult,
   type ProgressSnapshot,
@@ -89,6 +110,26 @@ export function PracticeRoute() {
   const [hintsLeft, setHintsLeft] = useState(HINT_LIMIT);
   const [feedback, setFeedback] = useState<"wrong" | null>(null);
   const [wrongKey, setWrongKey] = useState<string | null>(null);
+  const [poppedBalloonIds, setPoppedBalloonIds] = useState<Set<string>>(
+    () => new Set(),
+  );
+  const [wrongBalloonId, setWrongBalloonId] = useState<string | null>(null);
+  const [lastShot, setLastShot] = useState<BalloonShotEvent | null>(null);
+  const [moleWrongHole, setMoleWrongHole] = useState<number | null>(null);
+  const [moleBonkHole, setMoleBonkHole] = useState<number | null>(null);
+  const [pathWrongKey, setPathWrongKey] = useState<string | null>(null);
+  const [petalHitLetters, setPetalHitLetters] = useState<Set<string>>(
+    () => new Set(),
+  );
+  const [petalMissLetters, setPetalMissLetters] = useState<Set<string>>(
+    () => new Set(),
+  );
+  const [petalRevealed, setPetalRevealed] = useState<Set<number>>(
+    () => new Set(),
+  );
+  const [petalWrongMessage, setPetalWrongMessage] = useState<string | null>(
+    null,
+  );
   const [revealed, setRevealed] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState(false);
@@ -101,14 +142,45 @@ export function PracticeRoute() {
   const hintCountRef = useRef(0);
   const revealedRef = useRef(false);
   const savingRef = useRef(false);
+  const poppedBalloonIdsRef = useRef<Set<string>>(new Set());
+  const shotSeqRef = useRef(0);
+  const petalHitRef = useRef<Set<string>>(new Set());
+  const petalMissRef = useRef<Set<string>>(new Set());
+  const petalRevealedRef = useRef<Set<number>>(new Set());
   const promptRef = useRef<HTMLHeadingElement>(null);
   const wrongKeyTimerRef = useRef<number | null>(null);
+  const wrongBalloonTimerRef = useRef<number | null>(null);
+  const moleWrongTimerRef = useRef<number | null>(null);
+  const moleBonkTimerRef = useRef<number | null>(null);
+  const pathWrongTimerRef = useRef<number | null>(null);
   const latestSnapshotRef = useRef<ProgressSnapshot | null>(progress);
 
   const unit =
     catalog?.units.find((candidate) => candidate.id === session?.unitId) ??
     null;
   const currentWord = session?.words[wordIndex] ?? null;
+  const practiceStyle: PracticeStyle = session?.style ?? "keyboard";
+  const balloonTargets = useMemo(
+    () =>
+      practiceStyle === "balloon" && currentWord
+        ? buildBalloonTargets(currentWord.word)
+        : [],
+    [currentWord, practiceStyle],
+  );
+  const moleSlots = useMemo(
+    () =>
+      practiceStyle === "mole" && currentWord
+        ? buildMoleWave(currentWord.word, filled)
+        : [],
+    [currentWord, filled, practiceStyle],
+  );
+  const pathBoard = useMemo(
+    () =>
+      practiceStyle === "path" && currentWord
+        ? buildPathBoard(currentWord.word)
+        : null,
+    [currentWord, practiceStyle],
+  );
   const totalLetters = currentWord ? letterTotal(currentWord.word) : 0;
   const isLastWord = Boolean(
     session && wordIndex === session.words.length - 1,
@@ -168,6 +240,18 @@ export function PracticeRoute() {
       if (wrongKeyTimerRef.current) {
         window.clearTimeout(wrongKeyTimerRef.current);
       }
+      if (wrongBalloonTimerRef.current) {
+        window.clearTimeout(wrongBalloonTimerRef.current);
+      }
+      if (moleWrongTimerRef.current) {
+        window.clearTimeout(moleWrongTimerRef.current);
+      }
+      if (moleBonkTimerRef.current) {
+        window.clearTimeout(moleBonkTimerRef.current);
+      }
+      if (pathWrongTimerRef.current) {
+        window.clearTimeout(pathWrongTimerRef.current);
+      }
     };
   }, []);
 
@@ -219,8 +303,87 @@ export function PracticeRoute() {
     wordIndex,
   ]);
 
+  const triggerShot = useCallback(
+    (targetX: number, targetY: number, hit: boolean) => {
+      shotSeqRef.current += 1;
+      setLastShot({
+        id: shotSeqRef.current,
+        targetX,
+        targetY,
+        hit,
+      });
+    },
+    [],
+  );
+
+  const flashWrongBalloon = useCallback((id: string) => {
+    setWrongBalloonId(id);
+    if (wrongBalloonTimerRef.current) {
+      window.clearTimeout(wrongBalloonTimerRef.current);
+    }
+    wrongBalloonTimerRef.current = window.setTimeout(() => {
+      setWrongBalloonId(null);
+    }, 360);
+  }, []);
+
+  const flashMoleHole = useCallback(
+    (kind: "wrong" | "bonk", holeIndex: number) => {
+      if (kind === "wrong") {
+        setMoleWrongHole(holeIndex);
+        if (moleWrongTimerRef.current) {
+          window.clearTimeout(moleWrongTimerRef.current);
+        }
+        moleWrongTimerRef.current = window.setTimeout(() => {
+          setMoleWrongHole(null);
+        }, 320);
+      } else {
+        setMoleBonkHole(holeIndex);
+        if (moleBonkTimerRef.current) {
+          window.clearTimeout(moleBonkTimerRef.current);
+        }
+        moleBonkTimerRef.current = window.setTimeout(() => {
+          setMoleBonkHole(null);
+        }, 160);
+      }
+    },
+    [],
+  );
+
+  const flashWrongPath = useCallback((cellKey: string) => {
+    setPathWrongKey(cellKey);
+    if (pathWrongTimerRef.current) {
+      window.clearTimeout(pathWrongTimerRef.current);
+    }
+    pathWrongTimerRef.current = window.setTimeout(() => {
+      setPathWrongKey(null);
+    }, 340);
+  }, []);
+
+  const recordWrongAttempt = useCallback(
+    (rawLetter: string, notice?: string) => {
+      hadMistakeRef.current = true;
+      setHadMistake(true);
+      mistakeCountRef.current += 1;
+      setMistakeCount(mistakeCountRef.current);
+      setFeedback("wrong");
+      setWrongKey(rawLetter.toUpperCase());
+      setAnnouncement(
+        notice ?? `第 ${filledRef.current + 1} 个字母不对，再试一次`,
+      );
+      playSfx("wrong");
+      if (wrongKeyTimerRef.current) {
+        window.clearTimeout(wrongKeyTimerRef.current);
+      }
+      wrongKeyTimerRef.current = window.setTimeout(
+        () => setWrongKey(null),
+        180,
+      );
+    },
+    [],
+  );
+
   const acceptLetter = useCallback(
-    (rawLetter: string) => {
+    (rawLetter: string): "correct" | "wrong" | "ignored" => {
       if (
         !currentWord ||
         revealedRef.current ||
@@ -228,31 +391,15 @@ export function PracticeRoute() {
         exitOpen ||
         saveError
       ) {
-        return;
+        return "ignored";
       }
       const letters = Array.from(currentWord.word).filter((char) =>
         /[A-Za-z]/.test(char),
       );
       const expected = letters[filledRef.current];
       if (rawLetter.toLowerCase() !== expected?.toLowerCase()) {
-        hadMistakeRef.current = true;
-        setHadMistake(true);
-        mistakeCountRef.current += 1;
-        setMistakeCount(mistakeCountRef.current);
-        setFeedback("wrong");
-        setWrongKey(rawLetter.toUpperCase());
-        setAnnouncement(
-          `第 ${filledRef.current + 1} 个字母不对，再试一次`,
-        );
-        playSfx("wrong");
-        if (wrongKeyTimerRef.current) {
-          window.clearTimeout(wrongKeyTimerRef.current);
-        }
-        wrongKeyTimerRef.current = window.setTimeout(
-          () => setWrongKey(null),
-          180,
-        );
-        return;
+        recordWrongAttempt(rawLetter);
+        return "wrong";
       }
 
       const next = filledRef.current + 1;
@@ -265,8 +412,139 @@ export function PracticeRoute() {
       if (next === totalLetters) {
         void completeWord();
       }
+      return "correct";
     },
-    [completeWord, currentWord, exitOpen, saveError, totalLetters],
+    [
+      completeWord,
+      currentWord,
+      exitOpen,
+      recordWrongAttempt,
+      saveError,
+      totalLetters,
+    ],
+  );
+
+  const shootBalloon = useCallback(
+    (target: BalloonTarget) => {
+      if (poppedBalloonIdsRef.current.has(target.id)) {
+        return;
+      }
+      const result = acceptLetter(target.letter);
+      if (result === "ignored") {
+        return;
+      }
+      if (result === "correct") {
+        const nextPopped = new Set(poppedBalloonIdsRef.current);
+        nextPopped.add(target.id);
+        poppedBalloonIdsRef.current = nextPopped;
+        setPoppedBalloonIds(nextPopped);
+        triggerShot(target.x, target.y, true);
+      } else {
+        flashWrongBalloon(target.id);
+        triggerShot(target.x, target.y, false);
+      }
+    },
+    [acceptLetter, flashWrongBalloon, triggerShot],
+  );
+
+  const hitMole = useCallback(
+    (slot: MoleSlot) => {
+      const result = acceptLetter(slot.letter);
+      if (result === "ignored") {
+        return;
+      }
+      flashMoleHole(result === "correct" ? "bonk" : "wrong", slot.holeIndex);
+    },
+    [acceptLetter, flashMoleHole],
+  );
+
+  const stepPathCell = useCallback(
+    (cell: PathCell) => {
+      if (
+        !currentWord ||
+        revealedRef.current ||
+        savingRef.current ||
+        exitOpen ||
+        saveError
+      ) {
+        return;
+      }
+      if (cell.stepIndex >= 0 && cell.stepIndex < filledRef.current) {
+        return;
+      }
+      if (cell.stepIndex === filledRef.current) {
+        acceptLetter(cell.letter);
+        return;
+      }
+      flashWrongPath(`${cell.row}-${cell.col}`);
+      recordWrongAttempt(
+        cell.letter,
+        filledRef.current === 0
+          ? "请从发光起点开始连线"
+          : "请点击相邻的下一个字母石板",
+      );
+    },
+    [
+      acceptLetter,
+      currentWord,
+      exitOpen,
+      flashWrongPath,
+      recordWrongAttempt,
+      saveError,
+    ],
+  );
+
+  const guessPetalLetter = useCallback(
+    (rawLetter: string) => {
+      if (
+        !currentWord ||
+        revealedRef.current ||
+        savingRef.current ||
+        exitOpen ||
+        saveError
+      ) {
+        return;
+      }
+      const upper = rawLetter.toUpperCase();
+      if (!/^[A-Z]$/.test(upper)) {
+        return;
+      }
+      if (petalHitRef.current.has(upper) || petalMissRef.current.has(upper)) {
+        setAnnouncement(`字母 ${upper} 已经猜过了`);
+        return;
+      }
+      const indexes = findLetterIndexes(currentWord.word, upper);
+      if (indexes.length > 0) {
+        const nextHit = new Set(petalHitRef.current);
+        nextHit.add(upper);
+        petalHitRef.current = nextHit;
+        setPetalHitLetters(nextHit);
+
+        const nextRevealed = new Set(petalRevealedRef.current);
+        for (const index of indexes) {
+          nextRevealed.add(index);
+        }
+        petalRevealedRef.current = nextRevealed;
+        setPetalRevealed(nextRevealed);
+        setFeedback(null);
+        setWrongKey(null);
+        setPetalWrongMessage(null);
+        setAnnouncement(`猜中字母 ${upper}，翻开 ${indexes.length} 格`);
+        playSfx("correct");
+        if (nextRevealed.size === totalLetters) {
+          void completeWord();
+        }
+        return;
+      }
+
+      const nextMiss = new Set(petalMissRef.current);
+      nextMiss.add(upper);
+      petalMissRef.current = nextMiss;
+      setPetalMissLetters(nextMiss);
+      setPetalWrongMessage(`词里没有字母 ${upper}，再试试别的字母。`);
+      recordWrongAttempt(upper, `词里没有字母 ${upper}`);
+    },
+    [completeWord, currentWord, exitOpen, recordWrongAttempt, saveError, totalLetters],
   );
 
   const finishSingle = useCallback(() => {
@@ -320,11 +598,41 @@ export function PracticeRoute() {
     filledRef.current = 0;
     hadMistakeRef.current = false;
     revealedRef.current = false;
+    poppedBalloonIdsRef.current = new Set();
+    petalHitRef.current = new Set();
+    petalMissRef.current = new Set();
+    petalRevealedRef.current = new Set();
+    if (wrongBalloonTimerRef.current) {
+      window.clearTimeout(wrongBalloonTimerRef.current);
+      wrongBalloonTimerRef.current = null;
+    }
+    if (moleWrongTimerRef.current) {
+      window.clearTimeout(moleWrongTimerRef.current);
+      moleWrongTimerRef.current = null;
+    }
+    if (moleBonkTimerRef.current) {
+      window.clearTimeout(moleBonkTimerRef.current);
+      moleBonkTimerRef.current = null;
+    }
+    if (pathWrongTimerRef.current) {
+      window.clearTimeout(pathWrongTimerRef.current);
+      pathWrongTimerRef.current = null;
+    }
     setWordIndex(nextIndex);
     setFilled(0);
     setHadMistake(false);
     setFeedback(null);
     setWrongKey(null);
+    setPoppedBalloonIds(new Set());
+    setWrongBalloonId(null);
+    setLastShot(null);
+    setMoleWrongHole(null);
+    setMoleBonkHole(null);
+    setPathWrongKey(null);
+    setPetalHitLetters(new Set());
+    setPetalMissLetters(new Set());
+    setPetalRevealed(new Set());
+    setPetalWrongMessage(null);
     setRevealed(false);
     setSaveError(false);
     setAnnouncement(`第 ${nextIndex + 1} 个词`);
@@ -349,6 +657,7 @@ export function PracticeRoute() {
       const isInteractiveTarget = Boolean(
         target &&
           !target.classList.contains("key-button") &&
+          !target.classList.contains("petal-key") &&
           target.closest("button, a, input, textarea, select, [role='button']"),
       );
       if (event.key === "Enter") {
@@ -375,19 +684,82 @@ export function PracticeRoute() {
         return;
       }
       event.preventDefault();
+      const upper = match[0].toUpperCase();
+      if (practiceStyle === "balloon") {
+        const unpopped = balloonTargets.filter(
+          (candidate) =>
+            !poppedBalloonIdsRef.current.has(candidate.id) &&
+            candidate.letter === upper,
+        );
+        const preferred =
+          unpopped.find((candidate) => !candidate.isDecoy) ?? unpopped[0];
+        if (preferred) {
+          shootBalloon(preferred);
+        } else {
+          acceptLetter(match[0]);
+        }
+        return;
+      }
+      if (practiceStyle === "mole") {
+        const activeMole =
+          moleSlots.find(
+            (slot): slot is MoleSlot =>
+              slot !== null && slot.letter === upper && slot.isExpected,
+          ) ??
+          moleSlots.find(
+            (slot): slot is MoleSlot => slot !== null && slot.letter === upper,
+          );
+        if (activeMole) {
+          hitMole(activeMole);
+        } else {
+          acceptLetter(match[0]);
+        }
+        return;
+      }
+      if (practiceStyle === "path" && pathBoard) {
+        const expectedCell = pathBoard.cells.find(
+          (cell) => cell.stepIndex === filledRef.current,
+        );
+        if (expectedCell && expectedCell.letter === upper) {
+          acceptLetter(match[0]);
+        } else {
+          const wrongCell = pathBoard.cells.find(
+            (cell) =>
+              cell.letter === upper && cell.stepIndex !== filledRef.current,
+          );
+          if (wrongCell) {
+            flashWrongPath(`${wrongCell.row}-${wrongCell.col}`);
+          }
+          recordWrongAttempt(match[0]);
+        }
+        return;
+      }
+      if (practiceStyle === "petal") {
+        guessPetalLetter(match[0]);
+        return;
+      }
       acceptLetter(match[0]);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [
     acceptLetter,
+    balloonTargets,
     completeWord,
     exitOpen,
+    flashWrongPath,
+    guessPetalLetter,
+    hitMole,
     isSaving,
+    moleSlots,
     nextWord,
+    pathBoard,
+    practiceStyle,
+    recordWrongAttempt,
     revealed,
     saveError,
     session,
+    shootBalloon,
   ]);
 
   useRoundBackGuard(Boolean(session), () => setExitOpen(true));
@@ -406,6 +778,63 @@ export function PracticeRoute() {
       setAnnouncement("本轮提示已用完");
       return;
     }
+    if (practiceStyle === "petal") {
+      const hintLetter = nextUnrevealedLetter(
+        currentWord.word,
+        petalRevealedRef.current,
+      );
+      if (!hintLetter) {
+        return;
+      }
+      const indexes = findLetterIndexes(currentWord.word, hintLetter);
+      const nextHit = new Set(petalHitRef.current);
+      nextHit.add(hintLetter);
+      petalHitRef.current = nextHit;
+      setPetalHitLetters(nextHit);
+
+      const nextRevealed = new Set(petalRevealedRef.current);
+      for (const index of indexes) {
+        nextRevealed.add(index);
+      }
+      petalRevealedRef.current = nextRevealed;
+      setPetalRevealed(nextRevealed);
+      setHintsLeft((count) => count - 1);
+      hintCountRef.current += 1;
+      setFeedback(null);
+      setWrongKey(null);
+      setPetalWrongMessage(null);
+      setAnnouncement(`已提示字母 ${hintLetter}`);
+      playSfx("correct");
+      if (nextRevealed.size === totalLetters) {
+        void completeWord();
+      }
+      return;
+    }
+    const letters = Array.from(currentWord.word).filter((char) =>
+      /[A-Za-z]/.test(char),
+    );
+    const expectedLetter = letters[filledRef.current]?.toUpperCase();
+    if (practiceStyle === "balloon" && expectedLetter) {
+      const target =
+        balloonTargets.find(
+          (candidate) =>
+            !poppedBalloonIdsRef.current.has(candidate.id) &&
+            !candidate.isDecoy &&
+            candidate.letter === expectedLetter,
+        ) ??
+        balloonTargets.find(
+          (candidate) =>
+            !poppedBalloonIdsRef.current.has(candidate.id) &&
+            candidate.letter === expectedLetter,
+        );
+      if (target) {
+        const nextPopped = new Set(poppedBalloonIdsRef.current);
+        nextPopped.add(target.id);
+        poppedBalloonIdsRef.current = nextPopped;
+        setPoppedBalloonIds(nextPopped);
+        triggerShot(target.x, target.y, true);
+      }
+    }
     const next = filledRef.current + 1;
     filledRef.current = next;
     setFilled(next);
@@ -418,7 +847,17 @@ export function PracticeRoute() {
     if (next === totalLetters) {
       void completeWord();
     }
-  }, [completeWord, currentWord, exitOpen, hintsLeft, saveError, totalLetters]);
+  }, [
+    balloonTargets,
+    completeWord,
+    currentWord,
+    exitOpen,
+    hintsLeft,
+    practiceStyle,
+    saveError,
+    totalLetters,
+    triggerShot,
+  ]);
 
   function exitRound() {
     if (!session) {
@@ -431,6 +870,18 @@ export function PracticeRoute() {
         : `/unit?id=${encodeURIComponent(session.unitId)}`;
     router.replace(destination);
   }
+
+  const petalsLeft = Math.max(0, PETAL_MAX_MISTAKES - petalMissLetters.size);
+  const promptLabel =
+    practiceStyle === "balloon"
+      ? "气球水炮 · 看中文射字母"
+      : practiceStyle === "mole"
+        ? "地鼠花园 · 看中文敲字母"
+        : practiceStyle === "path"
+          ? "花径寻词 · 看中文连石板"
+          : practiceStyle === "petal"
+            ? "花瓣猜词 · 猜字母亮全词"
+            : "看中文，拼英文";
 
   const progressPercent =
     session && session.words.length > 0
@@ -501,10 +952,28 @@ export function PracticeRoute() {
         ) : (
           <div className="practice-playfield">
             <div className="practice-playfield__top">
-              <p className="prompt-label">看中文，拼英文</p>
-              <span className="letter-count-chip">
-                {totalLetters} 个字母
-              </span>
+              <p className="prompt-label">{promptLabel}</p>
+              <div className="practice-playfield__meta">
+                {pronunciation.hasAudio ? (
+                  <button
+                    aria-label="听发音"
+                    className="prompt-audio-button"
+                    onClick={(event) => {
+                      if (event.detail > 0) {
+                        event.currentTarget.blur();
+                      }
+                      void pronunciation.play();
+                    }}
+                    type="button"
+                  >
+                    <SoundOn />
+                    <span>{pronunciation.isPlaying ? "播放中" : "听发音"}</span>
+                  </button>
+                ) : null}
+                <span className="letter-count-chip">
+                  {totalLetters} 个字母
+                </span>
+              </div>
             </div>
             <h1
               className={`practice-meaning ${meaningSizeClass(
@@ -517,16 +986,28 @@ export function PracticeRoute() {
             </h1>
             <div className="rack-zone">
               <WordRack
-                filledCount={filled}
+                filledCount={
+                  practiceStyle === "petal" ? petalRevealed.size : filled
+                }
+                revealedIndexes={
+                  practiceStyle === "petal" ? petalRevealed : undefined
+                }
                 word={currentWord.word}
-                wrongCurrent={feedback === "wrong"}
+                wrongCurrent={
+                  practiceStyle !== "petal" && feedback === "wrong"
+                }
               />
             </div>
             <Feedback
+              audioMessage={!revealed ? pronunciation.message : null}
               isSaving={isSaving}
               onRetry={() => void completeWord()}
+              practiceStyle={practiceStyle}
               saveError={saveError}
               wrong={feedback === "wrong"}
+              wrongMessage={
+                practiceStyle === "petal" ? petalWrongMessage : null
+              }
             />
             <div className="practice-action-row">
               <button
@@ -553,14 +1034,50 @@ export function PracticeRoute() {
           </div>
         )}
         {!revealed ? (
-          <div className="keyboard-zone">
-            <TypingKeyboard
+          practiceStyle === "balloon" ? (
+            <BalloonShooter
               disabled={isSaving || saveError}
-              onLetter={acceptLetter}
+              lastShot={lastShot}
+              onShoot={shootBalloon}
+              poppedIds={poppedBalloonIds}
+              targets={balloonTargets}
+              wrongBalloonId={wrongBalloonId}
+            />
+          ) : practiceStyle === "mole" ? (
+            <MoleGarden
+              bonkHole={moleBonkHole}
+              disabled={isSaving || saveError}
+              onHit={hitMole}
+              slots={moleSlots}
+              wrongHole={moleWrongHole}
+            />
+          ) : practiceStyle === "path" && pathBoard ? (
+            <PathGrid
+              board={pathBoard}
+              disabled={isSaving || saveError}
+              filledCount={filled}
+              onStep={stepPathCell}
+              wrongCellKey={pathWrongKey}
+            />
+          ) : practiceStyle === "petal" ? (
+            <PetalGuess
+              disabled={isSaving || saveError}
+              hitLetters={petalHitLetters}
+              missLetters={petalMissLetters}
+              onGuess={guessPetalLetter}
+              petalsLeft={petalsLeft}
               wrongKey={wrongKey}
             />
-            <p>也可以使用实体键盘。</p>
-          </div>
+          ) : (
+            <div className="keyboard-zone">
+              <TypingKeyboard
+                disabled={isSaving || saveError}
+                onLetter={acceptLetter}
+                wrongKey={wrongKey}
+              />
+              <p>也可以使用实体键盘。</p>
+            </div>
+          )
         ) : null}
 
         {isSaving ? (
@@ -587,15 +1104,29 @@ export function PracticeRoute() {
   );
 }
 
+const IDLE_FEEDBACK_BY_STYLE: Record<PracticeStyle, string> = {
+  keyboard: "按顺序拼写，答对一个字母，花盆里就长出一颗芽。",
+  balloon: "点击或敲键盘射击气球，按顺序拼出这个词。",
+  mole: "点中举着下一个字母的小地鼠，按顺序拼出这个词。",
+  path: "从发光起点开始，沿上下左右相邻石板拼出这个词。",
+  petal: "不用按顺序，猜中任意字母就能把相同位置一起翻开。",
+};
+
 function Feedback({
   wrong,
+  wrongMessage,
   saveError,
   isSaving,
+  audioMessage,
+  practiceStyle,
   onRetry,
 }: {
   wrong: boolean;
+  wrongMessage: string | null;
   saveError: boolean;
   isSaving: boolean;
+  audioMessage: string | null;
+  practiceStyle: PracticeStyle;
   onRetry: () => void;
 }) {
   if (saveError) {
@@ -614,15 +1145,18 @@ function Feedback({
   if (wrong) {
     return (
       <div className="feedback feedback--wrong" role="status">
-        这个字母不对，再试一次。
+        {wrongMessage ?? "这个字母不对，再试一次。"}
       </div>
     );
   }
-  return (
-    <div className="feedback">
-      按顺序拼写，答对一个字母，花盆里就长出一颗芽。
-    </div>
-  );
+  if (audioMessage) {
+    return (
+      <div className="feedback" role="status">
+        {audioMessage}
+      </div>
+    );
+  }
+  return <div className="feedback">{IDLE_FEEDBACK_BY_STYLE[practiceStyle]}</div>;
 }
 
 function RevealPanel({

@@ -14,6 +14,7 @@ import {
   CheckIcon,
   CrossIcon,
   ReplayIcon,
+  SoundOn,
   SubmitIcon,
 } from "@/components/icons";
 import { ConfirmDialog } from "@/components/modal";
@@ -494,9 +495,27 @@ export function ExamRoute() {
           <div className="practice-playfield">
             <div className="practice-playfield__top">
               <p className="prompt-label">看中文，拼英文</p>
-              <span className="letter-count-chip">
-                {totalLetters} 个字母
-              </span>
+              <div className="practice-playfield__meta">
+                {pronunciation.hasAudio ? (
+                  <button
+                    aria-label="听发音"
+                    className="prompt-audio-button"
+                    onClick={(event) => {
+                      if (event.detail > 0) {
+                        event.currentTarget.blur();
+                      }
+                      void pronunciation.play();
+                    }}
+                    type="button"
+                  >
+                    <SoundOn />
+                    <span>{pronunciation.isPlaying ? "播放中" : "听发音"}</span>
+                  </button>
+                ) : null}
+                <span className="letter-count-chip">
+                  {totalLetters} 个字母
+                </span>
+              </div>
             </div>
             <h1
               className={`practice-meaning ${meaningSizeClass(
@@ -514,8 +533,8 @@ export function ExamRoute() {
                 word={currentWord.word}
               />
             </div>
-            <div className="feedback">
-              按顺序输入，写错可以用退格修改。
+            <div className="feedback" role={pronunciation.message ? "status" : undefined}>
+              {pronunciation.message ?? "按顺序输入，写错可以用退格修改。"}
             </div>
             <div className="exam-action-row">
               <p>考试不能使用提示；拼完整后提交。</p>

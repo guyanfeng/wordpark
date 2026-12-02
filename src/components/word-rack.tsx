@@ -6,6 +6,7 @@ interface WordRackProps {
   answer?: string;
   revealed?: boolean;
   wrongCurrent?: boolean;
+  revealedIndexes?: ReadonlySet<number>;
 }
 
 interface RackChar {
@@ -81,11 +82,15 @@ export function WordRack({
   answer = "",
   revealed = false,
   wrongCurrent = false,
+  revealedIndexes,
 }: WordRackProps) {
   const lines = splitWordLines(word);
   const totalLetters = Array.from(word).filter(isLetter).length;
-  const filled = Math.min(filledCount, totalLetters);
-  const currentIndex = filled < totalLetters ? filled : -1;
+  const filled = revealedIndexes
+    ? Math.min(revealedIndexes.size, totalLetters)
+    : Math.min(filledCount, totalLetters);
+  const currentIndex =
+    revealedIndexes || filled >= totalLetters ? -1 : filled;
 
   return (
     <div
@@ -126,17 +131,20 @@ export function WordRack({
                 </span>
               );
             }
+            const isCellFilled = revealedIndexes
+              ? revealedIndexes.has(item.letterIndex)
+              : item.letterIndex < filled;
             const value = revealed
               ? item.char
               : answer
                 ? answer[item.letterIndex] ?? ""
-                : item.letterIndex < filled
+                : isCellFilled
                   ? item.char
                   : "";
             const isCurrent = item.letterIndex === currentIndex;
             const classes = [
               "letter-cell",
-              item.letterIndex < filled ? "letter-cell--filled" : "",
+              isCellFilled ? "letter-cell--filled" : "",
               isCurrent ? "letter-cell--current" : "",
               isCurrent && wrongCurrent ? "letter-cell--wrong" : "",
             ]
