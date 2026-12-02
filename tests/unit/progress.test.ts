@@ -38,7 +38,7 @@ function catalog(): Catalog {
           word,
           meaning: `n. ${word} 释义`,
           phonetic: null,
-          example: null,
+          examples: [],
           audioKey: null,
           sortOrder: index + 1,
         })),
@@ -84,7 +84,7 @@ describe("progress reconciliation", () => {
       ...cosmetic.units[0].words[0],
       meaning: "n. 新释义",
       phonetic: "ˈæpəl",
-      example: "A new example.",
+      examples: ["A new example."],
       audioKey: "a".repeat(64),
       sortOrder: 6,
     };

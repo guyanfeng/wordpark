@@ -491,8 +491,14 @@ function WordEntry({
       {revealEnglish && word.phonetic ? (
         <span className="word-entry__phonetic">{word.phonetic}</span>
       ) : null}
-      {revealEnglish && word.example ? (
-        <span className="word-entry__example">{word.example}</span>
+      {revealEnglish && word.examples.length > 0 ? (
+        <span className="word-entry__examples" lang="en">
+          {word.examples.map((sentence, index) => (
+            <span className="word-entry__example" key={index}>
+              {sentence}
+            </span>
+          ))}
+        </span>
       ) : null}
       <span className="word-entry__hint">
         {letterCount} 个字母

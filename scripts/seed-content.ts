@@ -84,7 +84,7 @@ function buildCatalogSql(content: ValidatedContent): string {
   for (const unit of content.catalog.units) {
     for (const word of unit.words) {
       statements.push(
-        `INSERT INTO words (id, unit_id, word, word_key, meaning, phonetic, example, audio_key, sort_order) VALUES (${sqlText(word.id)}, ${sqlText(unit.id)}, ${sqlText(word.word)}, ${sqlText(normalizeWord(word.word).toLowerCase())}, ${sqlText(word.meaning)}, ${sqlNullable(word.phonetic)}, ${sqlNullable(word.example)}, ${sqlNullable(word.audioKey)}, ${word.sortOrder});`,
+        `INSERT INTO words (id, unit_id, word, word_key, meaning, phonetic, examples, audio_key, sort_order) VALUES (${sqlText(word.id)}, ${sqlText(unit.id)}, ${sqlText(word.word)}, ${sqlText(normalizeWord(word.word).toLowerCase())}, ${sqlText(word.meaning)}, ${sqlNullable(word.phonetic)}, ${sqlText(JSON.stringify(word.examples))}, ${sqlNullable(word.audioKey)}, ${word.sortOrder});`,
       );
     }
   }

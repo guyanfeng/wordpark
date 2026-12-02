@@ -20,7 +20,7 @@ function word(
     word: value,
     meaning: `n. ${value} 的中文`,
     phonetic: `/${value}/`,
-    example: `I use ${value}.`,
+    examples: [`I use ${value}.`],
     audioKey: null,
     sortOrder,
     ...overrides,
@@ -52,7 +52,7 @@ describe("catalog validation", () => {
     const input = catalog();
     input.units[0].words[0].word = "  Ice   Cream  ";
     input.units[0].words[0].phonetic = null;
-    input.units[0].words[0].example = "   ";
+    input.units[0].words[0].examples = ["   "];
 
     const validated = validateCatalog(input);
 
@@ -66,13 +66,48 @@ describe("catalog validation", () => {
     ]);
     expect(validated.units[1].words[1].word).toBe("Ice Cream");
     expect(validated.units[1].words[1].phonetic).toBeNull();
-    expect(validated.units[1].words[1].example).toBeNull();
+    expect(validated.units[1].words[1].examples).toEqual([]);
+  });
+
+  it("accepts up to 3 examples and rejects more than 3", () => {
+    const input = catalog();
+    input.units[0].words[0].examples = [
+      "First sentence.",
+      "  Second sentence.  ",
+      "Third sentence.",
+    ];
+    const validated = validateCatalog(input);
+    expect(validated.units[1].words[1].examples).toEqual([
+      "First sentence.",
+      "Second sentence.",
+      "Third sentence.",
+    ]);
+
+    const invalid = catalog();
+    invalid.units[0].words[0].examples = ["1.", "2.", "3.", "4."];
+    expect(() => validateCatalog(invalid)).toThrow(CatalogValidationError);
   });
 
   it("normalizes apostrophes while preserving display capitalization", () => {
     expect(normalizeWord("  Don’t   Stop ")).toBe("Don't Stop");
     expect(isValidWord("Don't Stop")).toBe(true);
     expect(isValidWord("Don't  Stop")).toBe(false);
+  });
+
+  it("accepts up to 10 units and rejects sortOrder 11", () => {
+    const input = catalog();
+    input.units.push({
+      id: "unit-10",
+      title: "第十单元",
+      sortOrder: 10,
+      words: [word("w_d", "dog", 1)],
+    });
+    const validated = validateCatalog(input);
+    expect(validated.units.map((unit) => unit.sortOrder)).toEqual([1, 2, 10]);
+
+    const invalid = catalog();
+    invalid.units[0].sortOrder = 11;
+    expect(() => validateCatalog(invalid)).toThrow(CatalogValidationError);
   });
 
   it.each([
@@ -106,6 +141,12 @@ describe("catalog validation", () => {
         value.units[0].words[1].sortOrder = 2;
       },
     },
+    {
+      label: "non-string example entry",
+      mutate: (value: Catalog) => {
+        (value.units[0].words[0].examples as unknown[]) = [123];
+      },
+    },
   ])("rejects $label with issue details", ({ mutate }) => {
     const input = catalog();
     mutate(input);
@@ -135,7 +176,7 @@ describe("catalog signatures", () => {
           ...item,
           meaning: `n. 新释义 ${index}`,
           phonetic: "new",
-          example: "A new example.",
+          examples: ["A new example."],
           audioKey: "a".repeat(64),
           sortOrder: 10 - index,
         }))
@@ -167,7 +208,7 @@ describe("catalog signatures", () => {
         ...original,
         meaning: "n. 完全不同的释义",
         phonetic: null,
-        example: null,
+        examples: [],
         audioKey: "b".repeat(64),
         sortOrder: 9,
       }),

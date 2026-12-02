@@ -54,6 +54,41 @@ function readOptionalText(
   return trimmed.length > 0 ? trimmed : null;
 }
 
+const MAX_EXAMPLES = 3;
+
+function readExamples(
+  value: unknown,
+  path: string,
+  issues: string[],
+): string[] {
+  if (value === undefined || value === null) {
+    return [];
+  }
+  if (!Array.isArray(value)) {
+    issues.push(`${path} 必须是字符串数组`);
+    return [];
+  }
+
+  const examples: string[] = [];
+  for (let index = 0; index < value.length; index += 1) {
+    const item = value[index];
+    if (typeof item !== "string") {
+      issues.push(`${path}[${index}] 必须是字符串`);
+      continue;
+    }
+    const trimmed = item.trim();
+    if (trimmed.length > 0) {
+      examples.push(trimmed);
+    }
+  }
+
+  if (examples.length > MAX_EXAMPLES) {
+    issues.push(`${path} 最多 ${MAX_EXAMPLES} 条例句`);
+    return examples.slice(0, MAX_EXAMPLES);
+  }
+  return examples;
+}
+
 function readId(
   value: unknown,
   path: string,
@@ -133,7 +168,7 @@ function readWord(
   }
 
   const phonetic = readOptionalText(input.phonetic, `${path}.phonetic`, issues);
-  const example = readOptionalText(input.example, `${path}.example`, issues);
+  const examples = readExamples(input.examples, `${path}.examples`, issues);
 
   let audioKey: string | null = null;
   if (input.audioKey !== undefined && input.audioKey !== null) {
@@ -163,7 +198,7 @@ function readWord(
     word,
     meaning,
     phonetic,
-    example,
+    examples,
     audioKey,
     sortOrder,
   };
@@ -215,7 +250,7 @@ export function validateCatalog(input: unknown): Catalog {
     const sortOrder = readSortOrder(
       rawUnit.sortOrder,
       `${path}.sortOrder`,
-      8,
+      10,
       issues,
     );
     if (sortOrder !== null) {

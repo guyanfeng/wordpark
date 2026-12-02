@@ -1,8 +1,10 @@
 "use client";
 
-const LETTERS = Array.from({ length: 26 }, (_, index) =>
-  String.fromCharCode(65 + index),
-);
+const KEYBOARD_ROWS = [
+  ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
+  ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
+  ["Z", "X", "C", "V", "B", "N", "M"],
+] as const;
 
 export function TypingKeyboard({
   disabled = false,
@@ -15,19 +17,26 @@ export function TypingKeyboard({
 }) {
   return (
     <div aria-label="字母键盘" className="typing-keyboard" role="group">
-      {LETTERS.map((letter) => (
-        <button
-          aria-label={`输入字母 ${letter}`}
-          className={`key-button ${
-            wrongKey === letter ? "key-button--wrong" : ""
-          }`}
-          disabled={disabled}
-          key={letter}
-          onClick={() => onLetter(letter)}
-          type="button"
+      {KEYBOARD_ROWS.map((row, rowIndex) => (
+        <div
+          className={`keyboard-row keyboard-row--${rowIndex + 1}`}
+          key={rowIndex}
         >
-          {letter}
-        </button>
+          {row.map((letter) => (
+            <button
+              aria-label={`输入字母 ${letter}`}
+              className={`key-button ${
+                letter === "F" || letter === "J" ? "key-button--home" : ""
+              } ${wrongKey === letter ? "key-button--wrong" : ""}`.trim()}
+              disabled={disabled}
+              key={letter}
+              onClick={() => onLetter(letter)}
+              type="button"
+            >
+              {letter}
+            </button>
+          ))}
+        </div>
       ))}
     </div>
   );

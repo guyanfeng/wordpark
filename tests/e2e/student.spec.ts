@@ -218,6 +218,14 @@ test("student routes load, direct round links return, and unseen spellings stay 
   await expect(index.getByRole("link")).toHaveCount(demoCatalog.units.length);
   await expectNoEnglish(page, demoCatalog.units.flatMap((unit) => unit.words));
 
+  const filterGroup = page.getByRole("group", { name: "花圃筛选" });
+  await filterGroup.getByRole("button", { name: new RegExp(`^已完成`) }).click();
+  await expect(index.getByRole("link")).toHaveCount(0);
+  await filterGroup.getByRole("button", { name: new RegExp(`^未完成`) }).click();
+  await expect(index.getByRole("link")).toHaveCount(demoCatalog.units.length);
+  await filterGroup.getByRole("button", { name: new RegExp(`^全部`) }).click();
+  await expect(index.getByRole("link")).toHaveCount(demoCatalog.units.length);
+
   await index.getByRole("link", { name: new RegExp(demoUnit.title) }).click();
   await expectUnit(page);
   await expect(page).toHaveTitle(`Unit 01 · ${demoUnit.title} · WordPark`);
@@ -230,6 +238,7 @@ test("student routes load, direct round links return, and unseen spellings stay 
   await expectNoEnglish(page, demoUnit.words);
 
   const navigation = page.getByRole("navigation", { name: "主要导航" });
+  await expect(navigation.getByRole("link")).toHaveCount(2);
   await navigation.getByRole("link", { name: "词库" }).click();
   await expect(page).toHaveURL(/\/words\/?$/);
   await expect(heading(page)).toHaveText("词库");
@@ -238,12 +247,6 @@ test("student routes load, direct round links return, and unseen spellings stay 
   await expect(main(page).getByRole("article")).toHaveCount(allWords.length);
   await expect(main(page).getByRole("link", { name: /^练习 / })).toHaveCount(allWords.length);
   await expectNoEnglish(page, allWords);
-
-  await navigation.getByRole("link", { name: "小公园" }).click();
-  await expect(page).toHaveURL(/\/park\/?$/);
-  await expect(heading(page)).toHaveText("小公园");
-  await expect(page).toHaveTitle("小公园 · WordPark");
-  await expect(main(page).getByRole("link", { name: /^Unit \d/ })).toHaveCount(demoCatalog.units.length);
 
   for (const [path, notice] of [
     ["practice", practiceNotice], ["exam", examNotice],
@@ -263,6 +266,12 @@ test("practice saves before reveal, limits hints, plays demo audio, and supports
   const apiOrigin = new URL((await catalogResponse).url()).origin;
   expect(apiOrigin).not.toBe(new URL(page.url()).origin);
   await startRound(page, "practice");
+
+  const keyButtons = keyboard(page).getByRole("button");
+  await expect(keyButtons.nth(0)).toHaveText("Q");
+  await expect(keyButtons.nth(10)).toHaveText("A");
+  await expect(keyButtons.nth(19)).toHaveText("Z");
+  await expect(keyButtons.nth(25)).toHaveText("M");
 
   await page.getByRole("button", { name: "退出本轮" }).click();
   const dialog = page.getByRole("dialog", { name: "退出本轮？" });
@@ -314,9 +323,11 @@ test("practice saves before reveal, limits hints, plays demo audio, and supports
   expect((await readProgressRow(page, "words", first.id)).status).toBe("wrong");
   await expect(reveal.getByText(first.meaning, { exact: true })).toBeVisible();
   expect(first.phonetic).toBeTruthy();
-  expect(first.example).toBeTruthy();
+  expect(first.examples).toHaveLength(3);
   await expect(reveal.getByText(first.phonetic!, { exact: true })).toBeVisible();
-  await expect(reveal.getByText(first.example!, { exact: true })).toBeVisible();
+  for (const sentence of first.examples) {
+    await expect(reveal.getByText(sentence, { exact: true })).toBeVisible();
+  }
   await expect(reveal.getByRole("status")).toHaveText("没有自动播放？点“播放发音”听一次。");
   await expect(reveal.getByRole("button", { name: "下一个词" })).toBeEnabled();
 
@@ -333,7 +344,11 @@ test("practice saves before reveal, limits hints, plays demo audio, and supports
 
   const seen = [first];
   for (let index = 2; index <= 5; index += 1) {
-    await reveal.getByRole("button", { name: "下一个词" }).click();
+    if (index === 3) {
+      await page.keyboard.press("Enter");
+    } else {
+      await reveal.getByRole("button", { name: "下一个词" }).click();
+    }
     await expect(page.getByText(`第 ${index} / 5 词`, { exact: true })).toBeVisible();
     const word = await currentWord(page);
     seen.push(word);
@@ -372,6 +387,9 @@ test("practice saves before reveal, limits hints, plays demo audio, and supports
   const articles = main(page).getByRole("article");
   await expect(articles).toHaveCount(demoUnit.words.length);
   for (const word of seen) await expect(articles.getByText(word.word, { exact: true })).toBeVisible();
+  for (const sentence of first.examples) {
+    await expect(articles.getByText(sentence, { exact: true })).toBeVisible();
+  }
   const unseen = demoUnit.words.find((word) => !seen.includes(word))!;
   const unseenCard = articles.filter({ hasText: unseen.meaning });
   await expect(unseenCard.getByRole("link", { name: `练习 ${unseen.meaning}` })).toBeVisible();
@@ -422,6 +440,8 @@ test("exam saves wrong answers immediately and retries the last word before retr
       await page.getByRole("button", { name: "退格" }).click();
       await expectRack(page, word, spelling[0].toUpperCase());
       await expect(submit).toBeDisabled();
+      await page.keyboard.press("Enter");
+      await expect(reveal).toBeHidden();
       await page.keyboard.type(spelling.slice(1));
     } else {
       const lastLetter = spelling[spelling.length - 1];
@@ -434,7 +454,11 @@ test("exam saves wrong answers immediately and retries the last word before retr
 
     await expect(reveal).toBeHidden();
     if (isLast) await rejectProgressWrites(page, { word: 2, score: 1 });
-    await submit.click();
+    if (index === 2) {
+      await page.keyboard.press("Enter");
+    } else {
+      await submit.click();
+    }
     await expect(reveal.getByText(wrong ? "答错了" : "答对了", { exact: true })).toBeVisible();
     await expect(reveal.getByText("正确拼写", { exact: true })).toBeVisible();
     await expect(reveal.getByRole("heading", { level: 1 })).toHaveText(word.word);
@@ -469,7 +493,11 @@ test("exam saves wrong answers immediately and retries the last word before retr
       const saved = await readProgressRow(page, "words", word.id);
       if (wrong) expect(saved.status).toBe("wrong");
       else expect(saved).toEqual(before);
-      await next.click();
+      if (index === 2) {
+        await page.keyboard.press("Enter");
+      } else {
+        await next.click();
+      }
       continue;
     }
 
@@ -514,7 +542,7 @@ test("exam saves wrong answers immediately and retries the last word before retr
 });
 
 function fixtureWord(base: CatalogWord, word: string, meaning: string): CatalogWord {
-  return { ...base, word, meaning, phonetic: null, example: null, audioKey: null };
+  return { ...base, word, meaning, phonetic: null, examples: [], audioKey: null };
 }
 
 async function expectSeparators(page: Page) {
@@ -597,7 +625,7 @@ test("punctuation needs no letter slots, exactly 80% passes, and later practice 
 
 test("desktop layouts retain their dimensions and every letter key fits at 1280 × 800", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("link", { name: /Unit 01 .*还没考试/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Unit 01 / })).toBeVisible();
   await checkResponsive(page, "home", ".unit-row:first-child");
 
   await openUnit(page);
@@ -614,8 +642,4 @@ test("desktop layouts retain their dimensions and every letter key fits at 1280 
     demoCatalog.units.reduce((count, unit) => count + unit.words.length, 0),
   );
   await checkResponsive(page, "words", ".words-layout");
-
-  await page.goto("/park/");
-  await expect(main(page).getByRole("link", { name: /^Unit / })).toHaveCount(demoCatalog.units.length);
-  await checkResponsive(page, "park", ".park-grid");
 });

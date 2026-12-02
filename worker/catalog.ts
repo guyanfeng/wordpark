@@ -9,7 +9,7 @@ interface CatalogRow {
   word: string | null;
   meaning: string | null;
   phonetic: string | null;
-  example: string | null;
+  examples: string | null;
   audio_key: string | null;
   word_sort_order: number | null;
 }
@@ -19,7 +19,7 @@ interface CatalogWord {
   word: string;
   meaning: string;
   phonetic: string | null;
-  example: string | null;
+  examples: string[];
   audioKey: string | null;
   sortOrder: number;
 }
@@ -31,6 +31,24 @@ interface CatalogUnit {
   words: CatalogWord[];
 }
 
+function parseExamples(raw: string | null): string[] {
+  if (!raw) {
+    return [];
+  }
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) {
+      return [];
+    }
+    return parsed
+      .filter((item): item is string => typeof item === "string")
+      .map((item) => item.trim())
+      .filter((item) => item.length > 0);
+  } catch {
+    return [];
+  }
+}
+
 const CATALOG_QUERY = `
   SELECT
     u.id AS unit_id,
@@ -40,7 +58,7 @@ const CATALOG_QUERY = `
     w.word AS word,
     w.meaning AS meaning,
     w.phonetic AS phonetic,
-    w.example AS example,
+    w.examples AS examples,
     w.audio_key AS audio_key,
     w.sort_order AS word_sort_order
   FROM units AS u
@@ -83,7 +101,7 @@ export async function handleCatalog(
           word: row.word,
           meaning: row.meaning,
           phonetic: row.phonetic,
-          example: row.example,
+          examples: parseExamples(row.examples),
           audioKey: row.audio_key,
           sortOrder: row.word_sort_order,
         });

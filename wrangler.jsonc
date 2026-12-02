@@ -13,14 +13,16 @@
     {
       "binding": "DB",
       "database_name": "wordpark",
-      "database_id": "00000000-0000-0000-0000-000000000000",
-      "migrations_dir": "db/migrations"
+      "database_id": "09da0e2c-1e68-4641-9be3-4bfe4b4f89c0",
+      "migrations_dir": "db/migrations",
+      "remote": true
     }
   ],
   "r2_buckets": [
     {
       "binding": "AUDIO",
-      "bucket_name": "wordpark-audio"
+      "bucket_name": "wordpark-audio",
+      "remote": true
     }
   ],
   "routes": [

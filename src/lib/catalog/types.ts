@@ -6,7 +6,7 @@ export interface CatalogWord {
   word: string;
   meaning: string;
   phonetic: string | null;
-  example: string | null;
+  examples: string[];
   audioKey: string | null;
   sortOrder: number;
 }

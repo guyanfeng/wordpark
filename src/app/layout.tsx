@@ -8,10 +8,10 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://word.20150212.xyz"),
   title: "单词公园 · WordPark",
   description:
-    "看中文，拼英文。八块 Unit 花圃，把每一次练习长成真实的公园。",
+    "看中文，拼英文。十块 Unit 花圃，把每一次练习长成真实的公园。",
   openGraph: {
     description:
-      "看中文，拼英文。八块 Unit 花圃，把每一次练习长成真实的公园。",
+      "看中文，拼英文。十块 Unit 花圃，把每一次练习长成真实的公园。",
     images: [
       {
         alt: "单词公园首页",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     description:
-      "看中文，拼英文。八块 Unit 花圃，把每一次练习长成真实的公园。",
+      "看中文，拼英文。十块 Unit 花圃，把每一次练习长成真实的公园。",
     images: ["/share.jpg"],
     title: "单词公园 · WordPark",
   },

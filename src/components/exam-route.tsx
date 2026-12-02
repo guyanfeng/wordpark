@@ -246,37 +246,6 @@ export function ExamRoute() {
     setAnswer((current) => current.slice(0, -1));
   }, [exitOpen]);
 
-  useEffect(() => {
-    if (!session || exitOpen) {
-      return;
-    }
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (
-        event.repeat ||
-        event.isComposing ||
-        event.defaultPrevented ||
-        event.ctrlKey ||
-        event.metaKey ||
-        event.altKey
-      ) {
-        return;
-      }
-      if (event.key === "Backspace") {
-        event.preventDefault();
-        backspace();
-        return;
-      }
-      const match = /^[a-zA-Z]$/.exec(event.key);
-      if (!match) {
-        return;
-      }
-      event.preventDefault();
-      typeLetter(match[0]);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [backspace, exitOpen, session, typeLetter]);
-
   useRoundBackGuard(Boolean(session), () => setExitOpen(true));
 
   function exitExam() {
@@ -288,7 +257,7 @@ export function ExamRoute() {
     );
   }
 
-  async function viewResult() {
+  const viewResult = useCallback(async () => {
     if (
       !session ||
       !unit ||
@@ -353,9 +322,18 @@ export function ExamRoute() {
     } finally {
       setSavingResult(false);
     }
-  }
+  }, [
+    catalog,
+    currentWord,
+    router,
+    savingResult,
+    session,
+    setProgressSnapshot,
+    submitted,
+    unit,
+  ]);
 
-  function nextWord() {
+  const nextWord = useCallback(() => {
     if (!session) {
       return;
     }
@@ -373,7 +351,82 @@ export function ExamRoute() {
     setWrongSaveState("idle");
     setResultSaveError(false);
     setAnnouncement(`第 ${nextIndex + 1} 个词`);
-  }
+  }, [isLastWord, session, viewResult, wordIndex]);
+
+  const wrongSavePending = specificWrongSavePending(wrongSaveState);
+  const nextDisabled =
+    !submitted ||
+    wrongSavePending ||
+    (wrongSaveState === "error" && !isLastWord) ||
+    savingResult;
+
+  useEffect(() => {
+    if (!session || exitOpen) {
+      return;
+    }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (
+        event.repeat ||
+        event.isComposing ||
+        event.defaultPrevented ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey
+      ) {
+        return;
+      }
+      const target = event.target instanceof HTMLElement ? event.target : null;
+      const isInteractiveTarget = Boolean(
+        target &&
+          !target.classList.contains("key-button") &&
+          target.closest("button, a, input, textarea, select, [role='button']"),
+      );
+      if (event.key === "Enter") {
+        if (isInteractiveTarget) {
+          return;
+        }
+        if (!submitted) {
+          if (answer.length === totalLetters) {
+            event.preventDefault();
+            submit();
+          }
+          return;
+        }
+        if (!nextDisabled) {
+          event.preventDefault();
+          nextWord();
+        }
+        return;
+      }
+      if (submitted) {
+        return;
+      }
+      if (event.key === "Backspace") {
+        event.preventDefault();
+        backspace();
+        return;
+      }
+      const match = /^[a-zA-Z]$/.exec(event.key);
+      if (!match) {
+        return;
+      }
+      event.preventDefault();
+      typeLetter(match[0]);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [
+    answer.length,
+    backspace,
+    exitOpen,
+    nextDisabled,
+    nextWord,
+    session,
+    submit,
+    submitted,
+    totalLetters,
+    typeLetter,
+  ]);
 
   if (!session) {
     return (
@@ -403,13 +456,6 @@ export function ExamRoute() {
       </AppShell>
     );
   }
-
-  const wrongSavePending = specificWrongSavePending(wrongSaveState);
-  const nextDisabled =
-    !submitted ||
-    wrongSavePending ||
-    (wrongSaveState === "error" && !isLastWord) ||
-    savingResult;
 
   return (
     <AppShell
@@ -477,7 +523,12 @@ export function ExamRoute() {
                 <button
                   className="button button--secondary backspace-button"
                   disabled={answer.length === 0}
-                  onClick={backspace}
+                  onClick={(event) => {
+                    if (event.detail > 0) {
+                      event.currentTarget.blur();
+                    }
+                    backspace();
+                  }}
                   type="button"
                 >
                   <BackspaceIcon />
@@ -544,7 +595,7 @@ function ExamReveal({
     word: string;
     meaning: string;
     phonetic: string | null;
-    example: string | null;
+    examples: string[];
   };
   answer: string;
   wasCorrect: boolean;
@@ -619,8 +670,12 @@ function ExamReveal({
       {currentWord.phonetic ? (
         <p className="reveal-phonetic">{currentWord.phonetic}</p>
       ) : null}
-      {currentWord.example ? (
-        <p className="reveal-example">{currentWord.example}</p>
+      {currentWord.examples.length > 0 ? (
+        <ul aria-label="例句" className="reveal-examples" lang="en">
+          {currentWord.examples.map((sentence, index) => (
+            <li key={index}>{sentence}</li>
+          ))}
+        </ul>
       ) : null}
 
       <div className="reveal-audio">

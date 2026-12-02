@@ -269,8 +269,69 @@ export function PracticeRoute() {
     [completeWord, currentWord, exitOpen, saveError, totalLetters],
   );
 
+  const finishSingle = useCallback(() => {
+    if (!session) {
+      return;
+    }
+    clearActivePractice();
+    const base = session.returnTo ?? "/words";
+    const separator = base.includes("?") ? "&" : "?";
+    router.replace(
+      `${base}${separator}notice=${hadMistakeRef.current ? "wrong" : "practiced"}`,
+    );
+  }, [router, session]);
+
+  const viewResult = useCallback(() => {
+    if (!session || !unit || !latestSnapshotRef.current) {
+      return;
+    }
+    const snapshot = latestSnapshotRef.current;
+    const unitProgress = snapshot.units.find(
+      (item) => item.unitId === unit.id,
+    );
+    setPracticeResult({
+      mode: session.mode,
+      unitId: unit.id,
+      wordIds: session.words.map((word) => word.id),
+      mistakeCount: mistakeCountRef.current,
+      hintCount: hintCountRef.current,
+      statusBefore: session.statusBefore,
+      statusAfter: statusesAfter(unit, snapshot),
+      unitCompleted: unitProgress?.completed ?? false,
+      finishedAt: Date.now(),
+    });
+    clearActivePractice();
+    router.replace(`/practice/result?unit=${encodeURIComponent(unit.id)}`);
+  }, [router, session, unit]);
+
+  const nextWord = useCallback(() => {
+    if (!session) {
+      return;
+    }
+    if (isLastWord) {
+      if (session.mode === "single") {
+        finishSingle();
+      } else {
+        viewResult();
+      }
+      return;
+    }
+    const nextIndex = wordIndex + 1;
+    filledRef.current = 0;
+    hadMistakeRef.current = false;
+    revealedRef.current = false;
+    setWordIndex(nextIndex);
+    setFilled(0);
+    setHadMistake(false);
+    setFeedback(null);
+    setWrongKey(null);
+    setRevealed(false);
+    setSaveError(false);
+    setAnnouncement(`第 ${nextIndex + 1} 个词`);
+  }, [finishSingle, isLastWord, session, viewResult, wordIndex]);
+
   useEffect(() => {
-    if (!session || revealed || exitOpen) {
+    if (!session || exitOpen) {
       return;
     }
     const onKeyDown = (event: KeyboardEvent) => {
@@ -284,6 +345,31 @@ export function PracticeRoute() {
       ) {
         return;
       }
+      const target = event.target instanceof HTMLElement ? event.target : null;
+      const isInteractiveTarget = Boolean(
+        target &&
+          !target.classList.contains("key-button") &&
+          target.closest("button, a, input, textarea, select, [role='button']"),
+      );
+      if (event.key === "Enter") {
+        if (isInteractiveTarget) {
+          return;
+        }
+        if (revealed) {
+          event.preventDefault();
+          nextWord();
+          return;
+        }
+        if (saveError && !isSaving) {
+          event.preventDefault();
+          void completeWord();
+          return;
+        }
+        return;
+      }
+      if (revealed) {
+        return;
+      }
       const match = /^[a-zA-Z]$/.exec(event.key);
       if (!match) {
         return;
@@ -293,11 +379,20 @@ export function PracticeRoute() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [acceptLetter, exitOpen, revealed, session]);
+  }, [
+    acceptLetter,
+    completeWord,
+    exitOpen,
+    isSaving,
+    nextWord,
+    revealed,
+    saveError,
+    session,
+  ]);
 
   useRoundBackGuard(Boolean(session), () => setExitOpen(true));
 
-  const useHint = useCallback(() => {
+  const applyHint = useCallback(() => {
     if (
       !currentWord ||
       revealedRef.current ||
@@ -335,67 +430,6 @@ export function PracticeRoute() {
         ? session.returnTo ?? "/words"
         : `/unit?id=${encodeURIComponent(session.unitId)}`;
     router.replace(destination);
-  }
-
-  function finishSingle() {
-    if (!session) {
-      return;
-    }
-    clearActivePractice();
-    const base = session.returnTo ?? "/words";
-    const separator = base.includes("?") ? "&" : "?";
-    router.replace(
-      `${base}${separator}notice=${hadMistakeRef.current ? "wrong" : "practiced"}`,
-    );
-  }
-
-  function viewResult() {
-    if (!session || !unit || !latestSnapshotRef.current) {
-      return;
-    }
-    const snapshot = latestSnapshotRef.current;
-    const unitProgress = snapshot.units.find(
-      (item) => item.unitId === unit.id,
-    );
-    setPracticeResult({
-      mode: session.mode,
-      unitId: unit.id,
-      wordIds: session.words.map((word) => word.id),
-      mistakeCount: mistakeCountRef.current,
-      hintCount: hintCountRef.current,
-      statusBefore: session.statusBefore,
-      statusAfter: statusesAfter(unit, snapshot),
-      unitCompleted: unitProgress?.completed ?? false,
-      finishedAt: Date.now(),
-    });
-    clearActivePractice();
-    router.replace(`/practice/result?unit=${encodeURIComponent(unit.id)}`);
-  }
-
-  function nextWord() {
-    if (!session) {
-      return;
-    }
-    if (isLastWord) {
-      if (session.mode === "single") {
-        finishSingle();
-      } else {
-        viewResult();
-      }
-      return;
-    }
-    const nextIndex = wordIndex + 1;
-    filledRef.current = 0;
-    hadMistakeRef.current = false;
-    revealedRef.current = false;
-    setWordIndex(nextIndex);
-    setFilled(0);
-    setHadMistake(false);
-    setFeedback(null);
-    setWrongKey(null);
-    setRevealed(false);
-    setSaveError(false);
-    setAnnouncement(`第 ${nextIndex + 1} 个词`);
   }
 
   const progressPercent =
@@ -498,7 +532,12 @@ export function PracticeRoute() {
               <button
                 aria-disabled={hintsLeft <= 0}
                 className="hint-button"
-                onClick={useHint}
+                onClick={(event) => {
+                  if (event.detail > 0) {
+                    event.currentTarget.blur();
+                  }
+                  applyHint();
+                }}
                 type="button"
               >
                 <HintIcon />
@@ -594,7 +633,7 @@ function RevealPanel({
   onNext,
   pronounced,
 }: {
-  word: { word: string; meaning: string; phonetic: string | null; example: string | null };
+  word: { word: string; meaning: string; phonetic: string | null; examples: string[] };
   hadMistake: boolean;
   isLastWord: boolean;
   mode: "unit" | "single";
@@ -634,7 +673,13 @@ function RevealPanel({
       {word.phonetic ? (
         <p className="reveal-phonetic">{word.phonetic}</p>
       ) : null}
-      {word.example ? <p className="reveal-example">{word.example}</p> : null}
+      {word.examples.length > 0 ? (
+        <ul aria-label="例句" className="reveal-examples" lang="en">
+          {word.examples.map((sentence, index) => (
+            <li key={index}>{sentence}</li>
+          ))}
+        </ul>
+      ) : null}
       <div className="reveal-audio">
         {pronounced.hasAudio ? (
           <button

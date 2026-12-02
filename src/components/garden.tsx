@@ -184,12 +184,18 @@ export function GardenBed({
       ),
   );
 
+  const hasActivity =
+    !unavailable && (passed || counts.practiced > 0 || counts.wrong > 0);
+  const stateClass = completed
+    ? "garden-bed--complete"
+    : hasActivity
+      ? "garden-bed--active"
+      : "garden-bed--unstarted";
+
   return (
     <figure
       aria-label={ariaLabel ?? description}
-      className={`garden-bed garden-bed--${variant} ${
-        completed ? "garden-bed--complete" : ""
-      }`}
+      className={`garden-bed garden-bed--${variant} ${stateClass}`}
     >
       <div className="garden-bed__body">
         <Gate lit={passed} unavailable={unavailable} />

@@ -1,4 +1,907 @@
 {
   "version": "catalog-v1",
-  "units": []
+  "units": [
+    {
+      "id": "unit-01",
+      "title": "校园场所",
+      "sortOrder": 1,
+      "words": [
+        {
+          "id": "w_u01_01",
+          "word": "school building",
+          "meaning": "n. 教学楼",
+          "phonetic": "/ˈskuːl ˌbɪldɪŋ/",
+          "audioKey": "29aa73f842a7ddf2948221e28320df59318880ebfd2f069783661f54b3a78272",
+          "sortOrder": 1,
+          "examples": [
+            "Our classrooms are in the school building.",
+            "There is a big clock on our school building.",
+            "We walk into the school building every morning."
+          ]
+        },
+        {
+          "id": "w_u01_02",
+          "word": "library",
+          "meaning": "n. 图书馆",
+          "phonetic": "/ˈlaɪbrəri/",
+          "audioKey": "df6d0fa3a06db8cefb7af7609a42bd3f8f9d0544409009a95797a0bf52a9a9e6",
+          "sortOrder": 2,
+          "examples": [
+            "We read quiet stories in the library.",
+            "Look at all the storybooks in the library.",
+            "May I borrow a picture book from the library?"
+          ]
+        },
+        {
+          "id": "w_u01_03",
+          "word": "classroom",
+          "meaning": "n. 教室",
+          "phonetic": "/ˈklɑːsruːm/",
+          "audioKey": "c20a5484fa46ca7a762915a7595629c7330b86ba061aa733b1dee3e97d93a29b",
+          "sortOrder": 3,
+          "examples": [
+            "Let's clean our classroom together.",
+            "There are forty desks in our classroom.",
+            "Please keep the classroom tidy and bright."
+          ]
+        },
+        {
+          "id": "w_u01_04",
+          "word": "hall",
+          "meaning": "n. 礼堂",
+          "phonetic": "/hɔːl/",
+          "audioKey": "19b8107c1849f8c9cca083bc56b4384476191d9305774d6f52e0549beccd11c1",
+          "sortOrder": 4,
+          "examples": [
+            "We sing in the school hall.",
+            "All the students meet in the hall on Monday.",
+            "We watch a school play in the hall."
+          ]
+        },
+        {
+          "id": "w_u01_05",
+          "word": "computer room",
+          "meaning": "n. 电脑室",
+          "phonetic": "/kəmˈpjuːtə ruːm/",
+          "audioKey": "1cf65fd25d43e898256da5006533d3d5ace0ef9b21aa119194810d08fc434d55",
+          "sortOrder": 5,
+          "examples": [
+            "We have an IT class in the computer room.",
+            "There are many computers in the computer room.",
+            "Can we use the computer room after lunch?"
+          ]
+        },
+        {
+          "id": "w_u01_06",
+          "word": "sports field",
+          "meaning": "n. 运动场",
+          "phonetic": "/ˈspɔːts fiːld/",
+          "audioKey": "c58198887bfb1f17c964ebecd042aabf094b67f7e269c80017720191b2a6481c",
+          "sortOrder": 6,
+          "examples": [
+            "The boys play football on the sports field.",
+            "We run races on the sports field in PE class.",
+            "Look! Some girls are jumping on the sports field."
+          ]
+        },
+        {
+          "id": "w_u01_07",
+          "word": "art room",
+          "meaning": "n. 美术室",
+          "phonetic": "/ˈɑːt ruːm/",
+          "audioKey": "4bab4c50127bd43238b69e53b9e9ccf31ba36516b3081132dcf5ce3c84bc21d2",
+          "sortOrder": 7,
+          "examples": [
+            "We draw pictures in the art room.",
+            "Our art room is on the second floor.",
+            "Let's paint flowers in the art room today."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-02",
+      "title": "身边同学",
+      "sortOrder": 2,
+      "words": [
+        {
+          "id": "w_u02_01",
+          "word": "helpful",
+          "meaning": "adj. 乐于助人的",
+          "phonetic": "/ˈhelpfl/",
+          "audioKey": "4e397172d77a6c488cafa9be1a707601b51aa7c4271b7f5c694f4126d00fff3d",
+          "sortOrder": 1,
+          "examples": [
+            "Tom is helpful and often carries books for teachers.",
+            "Thank you for being so helpful to new classmates.",
+            "Lily is a helpful girl who cleans the board every day."
+          ]
+        },
+        {
+          "id": "w_u02_02",
+          "word": "interesting",
+          "meaning": "adj. 有趣的",
+          "phonetic": "/ˈɪntrəstɪŋ/",
+          "audioKey": "e3cd03641a684e6f00343da05c48976de42caa51abc2a1f6e794cf6cfb996c57",
+          "sortOrder": 2,
+          "examples": [
+            "She tells an interesting story to the class.",
+            "Science class is very interesting.",
+            "Let's play an interesting guessing game."
+          ]
+        },
+        {
+          "id": "w_u02_03",
+          "word": "lovely",
+          "meaning": "adj. 可爱的",
+          "phonetic": "/ˈlʌvli/",
+          "audioKey": "c5975ee13aae6051ac61b32c6f1522971ce740f63730ac2ff40b0e44891b8cf9",
+          "sortOrder": 3,
+          "examples": [
+            "My deskmate is a lovely girl.",
+            "She has a lovely smile on her face.",
+            "What a lovely little cat you drew!"
+          ]
+        },
+        {
+          "id": "w_u02_04",
+          "word": "different",
+          "meaning": "adj. 不同的",
+          "phonetic": "/ˈdɪfrənt/",
+          "audioKey": "c4a4ef75387791be4cc8ce1fb1a45fb2bfa3fcd8fe55abe1a09c2f391d38709f",
+          "sortOrder": 4,
+          "examples": [
+            "Twins can have different hobbies.",
+            "My twin sister and I like different sports.",
+            "Each season brings different flowers to our park."
+          ]
+        },
+        {
+          "id": "w_u02_05",
+          "word": "great",
+          "meaning": "adj. 很棒的",
+          "phonetic": "/ɡreɪt/",
+          "audioKey": "e4e0bb25029cf4175d62b09c60ee4c3bed49390f450fce5e5d6bb24f62badef4",
+          "sortOrder": 5,
+          "examples": [
+            "It is great to study with good friends.",
+            "That is a great idea for our class party.",
+            "You did a great job on your English spelling!"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-03",
+      "title": "动物与家园",
+      "sortOrder": 3,
+      "words": [
+        {
+          "id": "w_u03_01",
+          "word": "monkey",
+          "meaning": "n. 猴子",
+          "phonetic": "/ˈmʌŋki/",
+          "audioKey": "9761eb71f653a71fa2fc251e783aead58862ec8997e6c544848dafb17c9b79bb",
+          "sortOrder": 1,
+          "examples": [
+            "A cute monkey sits in the tree.",
+            "The little monkey can climb tall trees fast.",
+            "Look at that monkey eating a yellow banana."
+          ]
+        },
+        {
+          "id": "w_u03_02",
+          "word": "panda",
+          "meaning": "n. 熊猫",
+          "phonetic": "/ˈpændə/",
+          "audioKey": "c1a1c77030c0809caa4fb29dbe79b1ea6f84cc73d82bdfb020b50124840558d1",
+          "sortOrder": 2,
+          "examples": [
+            "The panda likes eating fresh bamboo.",
+            "A baby panda is black and white.",
+            "Many children love seeing the panda at the zoo."
+          ]
+        },
+        {
+          "id": "w_u03_03",
+          "word": "polar bear",
+          "meaning": "n. 北极熊",
+          "phonetic": "/ˈpəʊlə beə/",
+          "audioKey": "211e1b93feb83e012f80de6aeeaf2cb6a378d8c4666f8b72f25eeede2cc97313",
+          "sortOrder": 3,
+          "examples": [
+            "A polar bear lives on the ice and snow.",
+            "The polar bear has thick white fur to stay warm.",
+            "Can a polar bear swim in cold water?"
+          ]
+        },
+        {
+          "id": "w_u03_04",
+          "word": "elephant",
+          "meaning": "n. 大象",
+          "phonetic": "/ˈelɪfənt/",
+          "audioKey": "a0e5ecc847a1e3698b10135e642b7ef82d4083fa44c86b1c1a950fd63242bb0a",
+          "sortOrder": 4,
+          "examples": [
+            "The elephant has a long nose and big ears.",
+            "The tall elephant sprays water with its trunk.",
+            "Look! Two elephants are walking by the trees."
+          ]
+        },
+        {
+          "id": "w_u03_05",
+          "word": "baby elephant",
+          "meaning": "n. 小象",
+          "phonetic": "/ˈbeɪbi ˈelɪfənt/",
+          "audioKey": "97bb475a670b07d1cd8d5181738e3fc60a1c9f77806fc51b5c9eaa7b699b24ee",
+          "sortOrder": 5,
+          "examples": [
+            "The baby elephant walks beside its mother.",
+            "The baby elephant plays happily in the water.",
+            "Look how cute that little baby elephant is!"
+          ]
+        },
+        {
+          "id": "w_u03_06",
+          "word": "family",
+          "meaning": "n. 家庭；家族",
+          "phonetic": "/ˈfæməli/",
+          "audioKey": "58e2b5a7892935177ee063140fc21704b400edfd9aa25bbc162d12ec3304e319",
+          "sortOrder": 6,
+          "examples": [
+            "A big elephant family lives near the river.",
+            "I love spending Sunday with my family.",
+            "There are five people in Tom's family."
+          ]
+        },
+        {
+          "id": "w_u03_07",
+          "word": "hometown",
+          "meaning": "n. 家乡",
+          "phonetic": "/ˈhəʊmtaʊn/",
+          "audioKey": "073a12d4bd8390e62431c465b1cda7885835752b13c3681aa563495fdff44f3e",
+          "sortOrder": 7,
+          "examples": [
+            "Sichuan is the hometown of giant pandas.",
+            "My hometown has green hills and clean rivers.",
+            "I miss the delicious food in my hometown."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-04",
+      "title": "生日派对",
+      "sortOrder": 4,
+      "words": [
+        {
+          "id": "w_u04_01",
+          "word": "noodles",
+          "meaning": "n. 面条",
+          "phonetic": "/ˈnuːdlz/",
+          "audioKey": "3868e1967fb440f259c35b12a1b05f474be0c15e35c6950b497d77114887ad5e",
+          "sortOrder": 1,
+          "examples": [
+            "We eat long noodles on birthdays.",
+            "Would you like a bowl of warm noodles?",
+            "Mum cooks tomato and egg noodles for lunch."
+          ]
+        },
+        {
+          "id": "w_u04_02",
+          "word": "egg",
+          "meaning": "n. 鸡蛋",
+          "phonetic": "/eɡ/",
+          "audioKey": "5836f0be1b569e16be5d52fb6688f00c0514ae6e1477750a3ef08ef0aa92b145",
+          "sortOrder": 2,
+          "examples": [
+            "There is an egg in the bowl of noodles.",
+            "I eat one boiled egg every morning.",
+            "Can you pass me an egg from the basket?"
+          ]
+        },
+        {
+          "id": "w_u04_03",
+          "word": "letter",
+          "meaning": "n. 信",
+          "phonetic": "/ˈletə/",
+          "audioKey": "e78adc1f65f18ecf35c5192493f151f69e712a916d99847a4746b147dadca795",
+          "sortOrder": 3,
+          "examples": [
+            "I write a warm letter to my friend.",
+            "She puts the thank-you letter in a pink envelope.",
+            "We got a letter from our pen pal today."
+          ]
+        },
+        {
+          "id": "w_u04_04",
+          "word": "share a cake",
+          "meaning": "v. phr. 分享蛋糕",
+          "phonetic": "/ʃeə ə keɪk/",
+          "audioKey": "d27ebd274152cf669007844ec32b434dcee35f804904a50955ccc61710303281",
+          "sortOrder": 4,
+          "examples": [
+            "Let's share a cake at the birthday party.",
+            "Let's cut and share a cake with Grandma.",
+            "Happy children share a cake after singing the birthday song."
+          ]
+        },
+        {
+          "id": "w_u04_05",
+          "word": "invitation",
+          "meaning": "n. 邀请函",
+          "phonetic": "/ˌɪnvɪˈteɪʃn/",
+          "audioKey": "597436a6cf97bf13d05f2ed7499e0909e10a741e9573cab0cd4e8c1888b44a6c",
+          "sortOrder": 5,
+          "examples": [
+            "Please send an invitation card to your friends.",
+            "I made a colourful invitation for my birthday.",
+            "Did you get Ben's party invitation yesterday?"
+          ]
+        },
+        {
+          "id": "w_u04_06",
+          "word": "activity",
+          "meaning": "n. 活动",
+          "phonetic": "/ækˈtɪvəti/",
+          "audioKey": "5f1b6cfa2fda8403905ae9c22259cbc87c2aa6262b46bcfb057a763882ccdba8",
+          "sortOrder": 6,
+          "examples": [
+            "Playing games is a fun party activity.",
+            "Drawing kites is my favourite outdoor activity.",
+            "We have one fun reading activity every Friday."
+          ]
+        },
+        {
+          "id": "w_u04_07",
+          "word": "party",
+          "meaning": "n. 派对",
+          "phonetic": "/ˈpɑːti/",
+          "audioKey": "3f6c64fc676480ffa44b7a6535dd9f5e0aa72897ec709755dd73b4bfa6ff87ba",
+          "sortOrder": 7,
+          "examples": [
+            "Welcome to my birthday party.",
+            "We blow up balloons for the class party.",
+            "When does the New Year party start?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-05",
+      "title": "社区街区",
+      "sortOrder": 5,
+      "words": [
+        {
+          "id": "w_u05_01",
+          "word": "bridge",
+          "meaning": "n. 桥",
+          "phonetic": "/brɪdʒ/",
+          "audioKey": "a316f0b9406137eda4167cd15c810530a3e6d5b8315fe28643c8204df894031a",
+          "sortOrder": 1,
+          "examples": [
+            "There is an old stone bridge over the river.",
+            "We walk across the bridge to get to school.",
+            "Boats pass under the stone bridge every day."
+          ]
+        },
+        {
+          "id": "w_u05_02",
+          "word": "museum",
+          "meaning": "n. 博物馆",
+          "phonetic": "/mjuˈziːəm/",
+          "audioKey": "e76c9ff7f34477744fd09f3b732b0d17e4b20262513d73dfa37c9ea29f4629fd",
+          "sortOrder": 2,
+          "examples": [
+            "We visit the science museum on Saturday.",
+            "Please keep quiet inside the history museum.",
+            "Is the museum open on Sunday morning?"
+          ]
+        },
+        {
+          "id": "w_u05_03",
+          "word": "park",
+          "meaning": "n. 公园",
+          "phonetic": "/pɑːk/",
+          "audioKey": "dd9e97dee7dafa756f2a76a321a177ac03582a9af2bd512015bb4b35a2458d60",
+          "sortOrder": 3,
+          "examples": [
+            "Many people take a walk in the park.",
+            "Let's fly kites in the park this afternoon.",
+            "There is a small lake in the middle of the park."
+          ]
+        },
+        {
+          "id": "w_u05_04",
+          "word": "shop",
+          "meaning": "n. 商店",
+          "phonetic": "/ʃɒp/",
+          "audioKey": "e00d02148ac6e79b886fbf5d47b595e3f041f45a42adfda339991f4b58eac078",
+          "sortOrder": 4,
+          "examples": [
+            "There is a small book shop near my home.",
+            "Let's buy some crayons at the stationery shop.",
+            "The toy shop opens at nine o'clock."
+          ]
+        },
+        {
+          "id": "w_u05_05",
+          "word": "supermarket",
+          "meaning": "n. 超市",
+          "phonetic": "/ˈsuːpəmɑːkɪt/",
+          "audioKey": "5e84a7f544382f73e54f953fa9aec908cddc44b71a5d6510d5afe5241ca57671",
+          "sortOrder": 5,
+          "examples": [
+            "Mum buys fruit and milk at the supermarket.",
+            "The big supermarket is next to the cinema.",
+            "Let's push a shopping cart in the supermarket."
+          ]
+        },
+        {
+          "id": "w_u05_06",
+          "word": "cinema",
+          "meaning": "n. 电影院",
+          "phonetic": "/ˈsɪnəmə/",
+          "audioKey": "733893b9d0ac43583c055611d5a0858af91db3c19c63513b047ea7a8e1f4dc00",
+          "sortOrder": 6,
+          "examples": [
+            "We watch a new film at the cinema.",
+            "There is a good cinema near our school.",
+            "Do you want to go to the cinema tonight?"
+          ]
+        },
+        {
+          "id": "w_u05_07",
+          "word": "neighbourhood",
+          "meaning": "n. 街区",
+          "phonetic": "/ˈneɪbəhʊd/",
+          "audioKey": "b51ef47544c36610a3bdce283551c59fbecb1395716d64588d5256da0e0bea54",
+          "sortOrder": 7,
+          "examples": [
+            "Our neighbourhood is clean and quiet.",
+            "Everyone is friendly in our neighbourhood.",
+            "There are many green trees in this neighbourhood."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-06",
+      "title": "秋天与农场",
+      "sortOrder": 6,
+      "words": [
+        {
+          "id": "w_u06_01",
+          "word": "apple",
+          "meaning": "n. 苹果",
+          "phonetic": "/ˈæpl/",
+          "audioKey": "eabdf5aed7ba235553a72a52b9b776c66ebc0452dc923d87fb1c961d5e14d497",
+          "sortOrder": 1,
+          "examples": [
+            "He picks a red apple from the tree.",
+            "I put a sweet red apple in my schoolbag.",
+            "Would you like half of this crisp apple?"
+          ]
+        },
+        {
+          "id": "w_u06_02",
+          "word": "fall",
+          "meaning": "v. 落下",
+          "phonetic": "/fɔːl/",
+          "audioKey": "d2c7c2502f8c9eb4b1c0b78bad6249c2e85c074b5787d86a7f8a702fc05a329f",
+          "sortOrder": 2,
+          "examples": [
+            "Yellow leaves fall down in the wind.",
+            "Be careful not to fall on the wet steps.",
+            "Pink petals fall gently in spring."
+          ]
+        },
+        {
+          "id": "w_u06_03",
+          "word": "fly south",
+          "meaning": "v. phr. 向南飞",
+          "phonetic": "/flaɪ saʊθ/",
+          "audioKey": "7045c87e10b2e60515a2bedb79d6a15f5636ef76f5256ba4d493e6bb5937d2ec",
+          "sortOrder": 3,
+          "examples": [
+            "The birds fly south before winter comes.",
+            "Wild geese fly south in a neat V line.",
+            "Why do many birds fly south in autumn?"
+          ]
+        },
+        {
+          "id": "w_u06_04",
+          "word": "farm",
+          "meaning": "n. 农场",
+          "phonetic": "/fɑːm/",
+          "audioKey": "2fe1d5db626620d369b6d023414a9780e47330eeca657733669f33532635c9f3",
+          "sortOrder": 4,
+          "examples": [
+            "We see cows and ducks on the farm.",
+            "My uncle grows apples on his farm.",
+            "We picked fresh vegetables at the farm yesterday."
+          ]
+        },
+        {
+          "id": "w_u06_05",
+          "word": "leaf",
+          "meaning": "n. 树叶",
+          "phonetic": "/liːf/",
+          "audioKey": "7304c3350c78634419dcdcfb5a1a574ce692161794a7aaf51bd57ec8b2820b59",
+          "sortOrder": 5,
+          "examples": [
+            "I find a golden leaf on the ground.",
+            "Every maple leaf looks like a tiny hand.",
+            "She keeps a dry leaf inside her notebook."
+          ]
+        },
+        {
+          "id": "w_u06_06",
+          "word": "autumn",
+          "meaning": "n. 秋天",
+          "phonetic": "/ˈɔːtəm/",
+          "audioKey": "57d546f1235c24d10b004bde74678b5c2b32dd4f84ff763a662140b7d3d9a4f6",
+          "sortOrder": 6,
+          "examples": [
+            "Autumn is cool and full of fruit.",
+            "The hills turn golden yellow in autumn.",
+            "What do you like doing in cool autumn?"
+          ]
+        },
+        {
+          "id": "w_u06_07",
+          "word": "fruit",
+          "meaning": "n. 水果",
+          "phonetic": "/fruːt/",
+          "audioKey": "c3e4808611c08f5cb63987ffcf86676d96fadf2ee4fb932c0950293dd295a195",
+          "sortOrder": 7,
+          "examples": [
+            "Fresh fruit is sweet and healthy.",
+            "We wash our hands before eating fruit.",
+            "Apples and bananas are my favourite fruit."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-07",
+      "title": "早餐时间",
+      "sortOrder": 7,
+      "words": [
+        {
+          "id": "w_u07_01",
+          "word": "juice",
+          "meaning": "n. 果汁",
+          "phonetic": "/dʒuːs/",
+          "audioKey": "8b00a246887d2445db82f3ca4449930a3fe85f898c0a1addcb5d735b543132e8",
+          "sortOrder": 1,
+          "examples": [
+            "I would like a glass of orange juice.",
+            "Do you want apple juice or orange juice?",
+            "Dad pours fresh juice into three cups."
+          ]
+        },
+        {
+          "id": "w_u07_02",
+          "word": "banana",
+          "meaning": "n. 香蕉",
+          "phonetic": "/bəˈnɑːnə/",
+          "audioKey": "089517b5b37cf2314b6f779f474f65dbab50f453436abca601cf15e626175222",
+          "sortOrder": 2,
+          "examples": [
+            "The yellow banana is soft and sweet.",
+            "Peel the banana before you eat it.",
+            "She puts banana slices on her breakfast plate."
+          ]
+        },
+        {
+          "id": "w_u07_03",
+          "word": "milk",
+          "meaning": "n. 牛奶",
+          "phonetic": "/mɪlk/",
+          "audioKey": "7500e293c41ad76a2d1371b6c437a62d31993676f87ef19e7ae7f2bfb0d08b88",
+          "sortOrder": 3,
+          "examples": [
+            "Drinking warm milk is good for us.",
+            "There is a carton of milk on the table.",
+            "I like warm milk with bread in the morning."
+          ]
+        },
+        {
+          "id": "w_u07_04",
+          "word": "bread",
+          "meaning": "n. 面包",
+          "phonetic": "/bred/",
+          "audioKey": "d705e362081e7a5687127247d6a29bb9908f27091884563286d2ae00afe5d85d",
+          "sortOrder": 4,
+          "examples": [
+            "Grandpa likes bread for breakfast.",
+            "Mum buys fresh bread from the bakery.",
+            "May I have two slices of warm bread?"
+          ]
+        },
+        {
+          "id": "w_u07_05",
+          "word": "breakfast",
+          "meaning": "n. 早餐",
+          "phonetic": "/ˈbrekfəst/",
+          "audioKey": "729f0e524beeeaaa0ee891c1a34c1a5aaee5b03063aaf7e1e830b319ab816a59",
+          "sortOrder": 5,
+          "examples": [
+            "Our family eats breakfast at seven.",
+            "Eggs, milk, and fruit make a healthy breakfast.",
+            "What would you like to have for breakfast?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-08",
+      "title": "诚实守信",
+      "sortOrder": 8,
+      "words": [
+        {
+          "id": "w_u08_01",
+          "word": "tell the truth",
+          "meaning": "v. phr. 说实话",
+          "phonetic": "/tel ðə truːθ/",
+          "audioKey": "fe71ba58aa969ba506cfaf900f8d937597dd9b942f154e9591afd1e2b3f198e6",
+          "sortOrder": 1,
+          "examples": [
+            "Always tell the truth when you make a mistake.",
+            "Parents feel happy when children tell the truth.",
+            "Thank you for having the courage to tell the truth."
+          ]
+        },
+        {
+          "id": "w_u08_02",
+          "word": "keep one's word",
+          "meaning": "v. phr. 信守承诺",
+          "phonetic": "/kiːp wʌnz wɜːd/",
+          "audioKey": "911b3b88594aa785108b814f88b0c63d05d72af97fbfac1a3c50f73fc2b05047",
+          "sortOrder": 2,
+          "examples": [
+            "Good friends always keep their word.",
+            "If you promise to help, you should keep one's word.",
+            "Remember to keep one's word to your friends."
+          ]
+        },
+        {
+          "id": "w_u08_03",
+          "word": "give back",
+          "meaning": "v. phr. 归还",
+          "phonetic": "/ɡɪv bæk/",
+          "audioKey": "62f106b06c2301950704ddd68c8399ab8d5ed2517b5932d665d8f4c144b51ce3",
+          "sortOrder": 3,
+          "examples": [
+            "Please give back the book on time.",
+            "Don't forget to give back the ruler after class.",
+            "I will give back your comic book tomorrow."
+          ]
+        },
+        {
+          "id": "w_u08_04",
+          "word": "honest",
+          "meaning": "adj. 诚实的",
+          "phonetic": "/ˈɒnɪst/",
+          "audioKey": "9acc8e22f6075415d4232d7897088d643a30b6e2a3d59b57ab2d0de9f246bbf9",
+          "sortOrder": 4,
+          "examples": [
+            "Be an honest child every day.",
+            "Everyone trusts an honest classmate.",
+            "To be honest, I like reading storybooks best."
+          ]
+        },
+        {
+          "id": "w_u08_05",
+          "word": "never tell a lie",
+          "meaning": "v. phr. 从不说谎",
+          "phonetic": "/ˈnevə tel ə laɪ/",
+          "audioKey": "0c839bae29304cdd2097b50bbf524481ef31c7de38b36d5391a0bf693c565f29",
+          "sortOrder": 5,
+          "examples": [
+            "Honest people never tell a lie.",
+            "Good students never tell a lie to teachers.",
+            "We learn from stories why we should never tell a lie."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-09",
+      "title": "认识时间",
+      "sortOrder": 9,
+      "words": [
+        {
+          "id": "w_u09_01",
+          "word": "minute hand",
+          "meaning": "n. 分针",
+          "phonetic": "/ˈmɪnɪt hænd/",
+          "audioKey": "7ca4ac34fd1030079d9896c902ecdafd41af16bebcf564d7c727065c520c5fab",
+          "sortOrder": 1,
+          "examples": [
+            "The long minute hand points to twelve.",
+            "Look at the minute hand moving on the clock.",
+            "The minute hand is longer than the hour hand."
+          ]
+        },
+        {
+          "id": "w_u09_02",
+          "word": "hour hand",
+          "meaning": "n. 时针",
+          "phonetic": "/ˈaʊə hænd/",
+          "audioKey": "8396c696406b65a5dc5b3c3dcd1807b99e57a94c09b80dbddd5fdc035cd97714",
+          "sortOrder": 2,
+          "examples": [
+            "The short hour hand points to seven.",
+            "When the hour hand reaches three, school is almost over.",
+            "Point to the short hour hand on your paper clock."
+          ]
+        },
+        {
+          "id": "w_u09_03",
+          "word": "seven o'clock",
+          "meaning": "n. phr. 七点整",
+          "phonetic": "/ˈsevn əˈklɒk/",
+          "audioKey": "2f7f04e05a2df766c943b86f14772f8b9e8cecb25a15d29e549eb10c6d8dadf2",
+          "sortOrder": 3,
+          "examples": [
+            "I get up at seven o'clock in the morning.",
+            "Our family eats dinner at seven o'clock.",
+            "It is seven o'clock, time to wake up!"
+          ]
+        },
+        {
+          "id": "w_u09_04",
+          "word": "ten to four",
+          "meaning": "n. phr. 差十分四点",
+          "phonetic": "/ten tə fɔː/",
+          "audioKey": "01c115db50eae4d752d59898a40d5720a0ec628e71e70de6538a897c2fab540b",
+          "sortOrder": 4,
+          "examples": [
+            "School finishes at ten to four.",
+            "The football game begins at ten to four.",
+            "We clean our desks at ten to four."
+          ]
+        },
+        {
+          "id": "w_u09_05",
+          "word": "half past eleven",
+          "meaning": "n. phr. 十一点半",
+          "phonetic": "/hɑːf pɑːst ɪˈlevn/",
+          "audioKey": "9dfadcd5b6c9d1fdb33c4c471b30ce3ae9c1e90c306775d9937a0a04526d7678",
+          "sortOrder": 5,
+          "examples": [
+            "It is half past eleven now.",
+            "We go to the dining hall at half past eleven.",
+            "Wait for me at the gate at half past eleven."
+          ]
+        },
+        {
+          "id": "w_u09_06",
+          "word": "time",
+          "meaning": "n. 时间",
+          "phonetic": "/taɪm/",
+          "audioKey": "10822a7bff5e4b47ec7f3532c46659461fc960b7a8b68e07705d3dfa2fe8e41e",
+          "sortOrder": 6,
+          "examples": [
+            "What time is it on your watch?",
+            "It is time for our English class.",
+            "We had a happy time at the school picnic."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-10",
+      "title": "天气预报",
+      "sortOrder": 10,
+      "words": [
+        {
+          "id": "w_u10_01",
+          "word": "sunny",
+          "meaning": "adj. 晴朗的",
+          "phonetic": "/ˈsʌni/",
+          "audioKey": "b4d9beb4ecc2855368422db42b9ee9b3da7858811b2f43fe035a26ee88d22c5d",
+          "sortOrder": 1,
+          "examples": [
+            "It is a warm and sunny day.",
+            "Let's go for a picnic on a sunny weekend.",
+            "Wear your sun hat on bright sunny days."
+          ]
+        },
+        {
+          "id": "w_u10_02",
+          "word": "cloudy",
+          "meaning": "adj. 多云的",
+          "phonetic": "/ˈklaʊdi/",
+          "audioKey": "c82750c94fe8c95b313e6480d6f846c42b21d2b5a83531f2964241e77d030ab6",
+          "sortOrder": 2,
+          "examples": [
+            "The sky looks cloudy this morning.",
+            "Take a light jacket because it is cloudy outside.",
+            "Do you like riding bikes on a cool cloudy day?"
+          ]
+        },
+        {
+          "id": "w_u10_03",
+          "word": "windy",
+          "meaning": "adj. 有风的",
+          "phonetic": "/ˈwɪndi/",
+          "audioKey": "44897e7385daa68e8648537373ef5b367312259219252799287c182a63fdcc6d",
+          "sortOrder": 3,
+          "examples": [
+            "Put on a scarf because it is windy.",
+            "Today is windy, so we can fly kites high.",
+            "Hold your hat tightly on a windy afternoon."
+          ]
+        },
+        {
+          "id": "w_u10_04",
+          "word": "rainy",
+          "meaning": "adj. 下雨的",
+          "phonetic": "/ˈreɪni/",
+          "audioKey": "166560fb9373e912a668873bb01551866319c4b8de70ba9a6acb87a12205c28d",
+          "sortOrder": 4,
+          "examples": [
+            "Take an umbrella on a rainy day.",
+            "Put on your yellow raincoat on a rainy morning.",
+            "We stay inside and read books on rainy days."
+          ]
+        },
+        {
+          "id": "w_u10_05",
+          "word": "degree",
+          "meaning": "n. 度；度数",
+          "phonetic": "/dɪˈɡriː/",
+          "audioKey": "453a9ad69e71571b10fd72bfc5810de5dac9ac6adb66467c7eda405f29ca6674",
+          "sortOrder": 5,
+          "examples": [
+            "The weather is twelve degrees today.",
+            "The cold water is around one degree today.",
+            "The morning air rises by one degree after noon."
+          ]
+        },
+        {
+          "id": "w_u10_06",
+          "word": "snowy",
+          "meaning": "adj. 下雪的",
+          "phonetic": "/ˈsnəʊi/",
+          "audioKey": "52dd3f2cbb81d2c22e75da97c77ecf90f18758606a9f5968faa32ebef50f5970",
+          "sortOrder": 6,
+          "examples": [
+            "Children make snowmen on snowy days.",
+            "Wear gloves and a warm coat on snowy days.",
+            "The quiet street looks white on a snowy morning."
+          ]
+        },
+        {
+          "id": "w_u10_07",
+          "word": "weather",
+          "meaning": "n. 天气",
+          "phonetic": "/ˈweðə/",
+          "audioKey": "f68a60744159e018834866c84e81113a36e26b76d49757de47f031ca71711275",
+          "sortOrder": 7,
+          "examples": [
+            "How is the weather in Beijing?",
+            "What is the weather like in Harbin today?",
+            "Spring weather is warm and pleasant here."
+          ]
+        },
+        {
+          "id": "w_u10_08",
+          "word": "weather report",
+          "meaning": "n. 天气预报",
+          "phonetic": "/ˈweðə rɪˈpɔːt/",
+          "audioKey": "e2c1f7f07e9b147053b71317c39c9557d99f25014727e36c9a7716ab40e0b560",
+          "sortOrder": 8,
+          "examples": [
+            "Let's watch the weather report before going out.",
+            "Dad listens to the weather report on the radio.",
+            "The weather report says tomorrow will be sunny."
+          ]
+        }
+      ]
+    }
+  ]
 }

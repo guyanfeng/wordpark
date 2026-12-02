@@ -82,7 +82,6 @@ export function AppShell({
               <nav aria-label="主要导航" className="app-nav">
                 {[
                   { href: "/", label: "单元" },
-                  { href: "/park", label: "小公园" },
                   { href: "/words", label: "词库" },
                 ].map((item) => (
                   <Link

@@ -27,7 +27,6 @@ export function UnitDetail() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const unitId = searchParams.get("id");
-  const from = searchParams.get("from");
   const notice = searchParams.get("notice");
   const {
     catalog,
@@ -128,7 +127,6 @@ export function UnitDetail() {
     );
   }
 
-  const backHref = from === "park" ? "/park" : "/";
   const completed = unitProgress?.completed ?? false;
   const passed = unitProgress?.passed ?? false;
   const bestScore = unitProgress?.bestScore ?? null;
@@ -144,9 +142,9 @@ export function UnitDetail() {
   return (
     <AppShell>
       {notice && NOTICES[notice] ? <Notice>{NOTICES[notice]}</Notice> : null}
-      <Link className="back-link" href={backHref}>
+      <Link className="back-link" href="/">
         <BackArrow />
-        {from === "park" ? "返回小公园" : "返回单元列表"}
+        返回单元列表
       </Link>
 
       <div className="detail-title-row" data-tone={unit.sortOrder}>
